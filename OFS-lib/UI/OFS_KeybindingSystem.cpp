@@ -543,7 +543,7 @@ void OFS_KeybindingSystem::RenderKeybindingWindow() noexcept
 
         ImGui::SetNextItemWidth(-1.f);
         if(ImGui::IsWindowAppearing()) ImGui::SetKeyboardFocusHere();
-        ImGui::InputTextWithHint("##filter", "Filter by action, group or key, e.g. Ctrl", &actionFilter);
+        ImGui::InputTextWithHint("##filter", TRS("Filter by action, group or key, e.g. Ctrl"), &actionFilter);
         ImGui::Spacing();
 
         // The footer holds the validate button and, when it has found some,
@@ -554,8 +554,8 @@ void OFS_KeybindingSystem::RenderKeybindingWindow() noexcept
         if(ImGui::BeginTable("##bindings", 2, flags, ImVec2(0.f, -footer)))
         {
             ImGui::TableSetupScrollFreeze(0, 1);
-            ImGui::TableSetupColumn("Action", ImGuiTableColumnFlags_WidthStretch, 1.f);
-            ImGui::TableSetupColumn("Bindings", ImGuiTableColumnFlags_WidthStretch, 1.2f);
+            ImGui::TableSetupColumn(TRS("Action"), ImGuiTableColumnFlags_WidthStretch, 1.f);
+            ImGui::TableSetupColumn(TRS("Bindings"), ImGuiTableColumnFlags_WidthStretch, 1.2f);
             ImGui::TableHeadersRow();
 
             for(auto& group : actionGroups)

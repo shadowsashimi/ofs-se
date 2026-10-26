@@ -6191,7 +6191,7 @@ void ScriptSimulator::ShowSimulator(bool* open, std::shared_ptr<Funscript>& acti
         ImGui::Checkbox(TRS("Show rod"), &state.ShowRod);
         OFS::Tooltip("Draw the rod. Hidden, it still strokes and shapes the sleeve, so the vulva and canal can be watched deforming with nothing in the way.");
         ImGui::SameLine();
-        ImGui::ColorEdit3("Rod colour", &state.RodColor.Value.x, ImGuiColorEditFlags_NoInputs);
+        ImGui::ColorEdit3(TRS("Rod colour"), &state.RodColor.Value.x, ImGuiColorEditFlags_NoInputs);
         OFS::Tooltip("The colour of the rod in the 3D model.");
         OFS::SameLineIfCheckboxFits("Twist direction");
         ImGui::Checkbox(TRS("Twist direction"), &state.ShowTwistIndicator);

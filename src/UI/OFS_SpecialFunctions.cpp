@@ -986,11 +986,11 @@ void BeatFill::fill() noexcept
 
     char message[160];
     if (written.size() == 1) {
-        stbsp_snprintf(message, sizeof(message), "%d points across %s, at %.1f BPM.",
+        stbsp_snprintf(message, sizeof(message), TRS("%d points across %s, at %.1f BPM."),
             pointCount, written.front().first->name.c_str(), written.front().first->bpm);
     }
     else {
-        stbsp_snprintf(message, sizeof(message), "%d points across %d chapters.",
+        stbsp_snprintf(message, sizeof(message), TRS("%d points across %d chapters."),
             pointCount, (int32_t)written.size());
     }
     lastResult = message;
@@ -1128,7 +1128,7 @@ void BeatFill::DrawUI() noexcept
     }
     else {
         ImGui::SetNextItemWidth(-1.f);
-        ImGui::InputTextWithHint("##PatternName", "Name for this pattern", &patternName);
+        ImGui::InputTextWithHint("##PatternName", TRS("Name for this pattern"), &patternName);
         if (ImGui::Button(TRS("Save"))) savePattern();
         ImGui::SameLine();
         if (ImGui::Button(TRS("Cancel"))) savingPattern = false;
@@ -1260,7 +1260,7 @@ void LoudnessDepth::apply() noexcept
     ctx().SetSelection(scaled);
 
     char message[160];
-    stbsp_snprintf(message, sizeof(message), "Scaled %d points, quietest to %d%% of their depth.",
+    stbsp_snprintf(message, sizeof(message), TRS("Scaled %d points, quietest to %d%% of their depth."),
         (int32_t)scaled.size(), Util::Clamp(state.loudnessQuietDepth, 0, 100));
     lastResult = message;
 }

@@ -274,9 +274,9 @@ void OFS_ScriptCheck::ShowWindow(bool* open) noexcept
     if (ImGui::BeginTable("##Problems", 3,
             ImGuiTableFlags_ScrollY | ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit)) {
         const float em = ImGui::GetFontSize();
-        ImGui::TableSetupColumn("At", ImGuiTableColumnFlags_WidthFixed, em * 5.f);
-        ImGui::TableSetupColumn("What", ImGuiTableColumnFlags_WidthFixed, em * 7.f);
-        ImGui::TableSetupColumn("How much", ImGuiTableColumnFlags_WidthStretch);
+        ImGui::TableSetupColumn(TRS("At"), ImGuiTableColumnFlags_WidthFixed, em * 5.f);
+        ImGui::TableSetupColumn(TRS("What"), ImGuiTableColumnFlags_WidthFixed, em * 7.f);
+        ImGui::TableSetupColumn(TRS("How much"), ImGuiTableColumnFlags_WidthStretch);
         ImGui::TableSetupScrollFreeze(0, 1);
         ImGui::TableHeadersRow();
 

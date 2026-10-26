@@ -447,7 +447,7 @@ static void drawMachinePicker(OFS_DeviceLink* link) noexcept
 {
     const int32_t current = link->CurrentMachine();
     ImGui::SetNextItemWidth(ImGui::GetFontSize() * 10.f);
-    if (ImGui::BeginCombo("Machine", current >= 0 ? TCodeMachines[current].name : "Custom")) {
+    if (ImGui::BeginCombo(TRS("Machine"), current >= 0 ? TCodeMachines[current].name : TRS("Custom"))) {
         for (int32_t m = 0; m < TCodeMachineCount; m += 1) {
             if (ImGui::Selectable(TCodeMachines[m].name, m == current)) link->UseMachine(m);
             OFS::Tooltip(TCodeMachines[m].tip);
@@ -487,12 +487,12 @@ void OFS_DeviceLink::drawAxisTable() noexcept
         return;
     }
     const float em = ImGui::GetFontSize();
-    ImGui::TableSetupColumn("On", ImGuiTableColumnFlags_WidthFixed, em * 1.6f);
-    ImGui::TableSetupColumn("Axis", ImGuiTableColumnFlags_WidthFixed, em * 4.5f);
-    ImGui::TableSetupColumn("Lowest", ImGuiTableColumnFlags_WidthFixed, em * 3.6f);
-    ImGui::TableSetupColumn("Highest", ImGuiTableColumnFlags_WidthFixed, em * 3.6f);
-    ImGui::TableSetupColumn("Rest", ImGuiTableColumnFlags_WidthFixed, em * 3.6f);
-    ImGui::TableSetupColumn("Speed cap", ImGuiTableColumnFlags_WidthStretch);
+    ImGui::TableSetupColumn(TRS("On"), ImGuiTableColumnFlags_WidthFixed, em * 1.6f);
+    ImGui::TableSetupColumn(TRS("Axis"), ImGuiTableColumnFlags_WidthFixed, em * 4.5f);
+    ImGui::TableSetupColumn(TRS("Lowest"), ImGuiTableColumnFlags_WidthFixed, em * 3.6f);
+    ImGui::TableSetupColumn(TRS("Highest"), ImGuiTableColumnFlags_WidthFixed, em * 3.6f);
+    ImGui::TableSetupColumn(TRS("Rest"), ImGuiTableColumnFlags_WidthFixed, em * 3.6f);
+    ImGui::TableSetupColumn(TRS("Speed cap"), ImGuiTableColumnFlags_WidthStretch);
     ImGui::TableHeadersRow();
 
     for (size_t i = 0; i < state.axes.size(); i += 1) {
@@ -524,7 +524,7 @@ void OFS_DeviceLink::drawAxisTable() noexcept
         ImGui::TableNextColumn();
         ImGui::SetNextItemWidth(em * 6.f);
         ImGui::DragInt("##speed", &axis.speedLimit, 5.f, 0, 2000,
-            axis.speedLimit > 0 ? "%d/s" : "off", ImGuiSliderFlags_AlwaysClamp);
+            axis.speedLimit > 0 ? "%d/s" : TRS("off"), ImGuiSliderFlags_AlwaysClamp);
         OFS::Tooltip("The fastest this axis may move, in percent of its travel a second. "
                      "Off lets the script ask for whatever it likes.");
         ImGui::SameLine();
@@ -659,8 +659,8 @@ void OFS_DeviceLink::DrawWindow(bool* open) noexcept
         ImGui::TextDisabled(TRS("Devices"));
         if (currentDevices.empty()) {
             ImGui::TextDisabled(connected
-                ? "None yet. Look for devices, or pair one in Intiface."
-                : "Not connected.");
+                ? TRS("None yet. Look for devices, or pair one in Intiface.")
+                : TRS("Not connected."));
         }
         for (size_t i = 0; i < currentDevices.size(); i += 1) {
             ImGui::PushID((int32_t)i);

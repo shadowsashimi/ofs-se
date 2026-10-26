@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # tips handed to SegmentedControl.
 CALLS = r'(?:TRS|OFS::Tooltip|OFS::ShowWrappedTooltip|OFS::TooltipFmt|OFS::StepperFloat|OFS::StepperInt|' \
         r'OFS::ToggleButton|OFS::SeparatorText|OFS::SameLineIfCheckboxFits|sectionHeader|groupHeader|group|' \
-        r'statisticsHeading)\('
+        r'statisticsHeading|statisticsRow)\('
 ARRAYS = r'(?:labels|tips|Tips|Labels|[A-Za-z]*Tips|[A-Za-z]*Labels|[A-Za-z]*Names|InsetViews)\s*\[\s*[A-Za-z0-9_:]*\s*\]\s*=\s*\{'
 # Window titles kept in constants, "Title###ID", which are translated where
 # the window is begun.

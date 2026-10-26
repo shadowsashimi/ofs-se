@@ -3450,7 +3450,7 @@ void OpenFunscripter::ShowMainMenuBar() noexcept
                     }
                 }
 
-                if (ImGui::MenuItem(FMT(ICON_SHARE " %s", "Export for device..."))) {
+                if (ImGui::MenuItem(FMT(ICON_SHARE " %s", TRS("Export for device...")))) {
                     exportForDevice();
                 }
                 OFS::Tooltip("Writes a copy with nothing in it faster or closer together than "
@@ -3530,7 +3530,7 @@ void OpenFunscripter::ShowMainMenuBar() noexcept
                 }
 
                 ImGui::Separator();
-                if (ImGui::MenuItem(FMT(ICON_SHARE " %s", "Export preview video..."), nullptr, false, !previewExport.Busy())) {
+                if (ImGui::MenuItem(FMT(ICON_SHARE " %s", TRS("Export preview video...")), nullptr, false, !previewExport.Busy())) {
                     previewExport.OpenDialog();
                 }
                 OFS::Tooltip("A short video of the script for sharing: the video with the simulator, "
@@ -4025,8 +4025,8 @@ void OpenFunscripter::ShowToolbar() noexcept
                 ImGui::EndDisabled();
                 if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled | ImGuiHoveredFlags_DelayNormal)) {
                     ImGui::SetTooltip("%s", hasGrid
-                        ? "Snap times to the grid lines. Hold Alt to place one point off the grid."
-                        : "There is no grid to snap to. Pick Frame or Tempo.");
+                        ? TRS("Snap times to the grid lines. Hold Alt to place one point off the grid.")
+                        : TRS("There is no grid to snap to. Pick Frame or Tempo."));
                 }
                 ImGui::SameLine(0.f, 0.f);
                 const bool beats = scriptTimeline.BeatTicksAvailable();
@@ -4037,8 +4037,8 @@ void OpenFunscripter::ShowToolbar() noexcept
                 ImGui::EndDisabled();
                 if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled | ImGuiHoveredFlags_DelayNormal)) {
                     ImGui::SetTooltip("%s", beats
-                        ? "Snap times onto a beat tick, a hit found in the waveform, when one is close. "
-                          "Ahead of the grid. Hold Alt to place one point freely."
+                        ? TRS("Snap times onto a beat tick, a hit found in the waveform, when one is close. "
+                          "Ahead of the grid. Hold Alt to place one point freely.")
                         : "There are no beat ticks to snap to. Show the waveform and its beat ticks.");
                 }
 
@@ -4062,7 +4062,7 @@ void OpenFunscripter::ShowToolbar() noexcept
         if (ImGui::BeginPopupContextWindow("##ToolbarMenu")) {
             if (auto* node = toolbarNode) {
                 const bool tabHidden = node->IsHiddenTabBar();
-                if (ImGui::MenuItem(tabHidden ? "Show tab, to move it" : "Hide tab")) {
+                if (ImGui::MenuItem(tabHidden ? TRS("Show tab, to move it") : TRS("Hide tab"))) {
                     node->WantHiddenTabBarToggle = true;
                 }
                 if (tabHidden) {
@@ -4094,7 +4094,7 @@ void OpenFunscripter::ShowNewScriptWindow(bool* open) noexcept
 
     auto& ofsState = OpenFunscripterState::State(stateHandle);
 
-    ImGui::TextDisabled("%s", "A timeline of a fixed length with nothing playing behind it.");
+    ImGui::TextDisabled("%s", TRS("A timeline of a fixed length with nothing playing behind it."));
     ImGui::Spacing();
 
     ImGui::AlignTextToFramePadding();
@@ -4159,7 +4159,7 @@ static void statisticsRow(const char* label, const char* fmt, ...) noexcept
 {
     ImGui::TableNextRow();
     ImGui::TableNextColumn();
-    ImGui::TextDisabled("%s", label);
+    ImGui::TextDisabled("%s", TRS(label));
     ImGui::TableNextColumn();
     va_list args;
     va_start(args, fmt);

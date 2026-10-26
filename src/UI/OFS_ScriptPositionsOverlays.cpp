@@ -207,7 +207,7 @@ void TempoOverlay::DrawSettings() noexcept
     if(driver != nullptr) {
         // Says where the number came from, which is the thing a disabled field
         // otherwise leaves the user to guess at.
-        ImGui::TextDisabled(driver->bpmManual ? "following \"%s\", set by hand" : "following \"%s\"",
+        ImGui::TextDisabled(driver->bpmManual ? TRS("following \"%s\", set by hand") : TRS("following \"%s\""),
             driver->name.c_str());
         OFS::Tooltip("The BPM is this chapter's. Typing one above sets it on the chapter by hand, "
                      "which measuring all chapters leaves alone; or count it half or double "
@@ -346,9 +346,9 @@ void TempoOverlay::DrawNoteDivisionSelector(const char* id, bool enabled) noexce
     const uint32_t current = tempo.measureIndex < beatMultiples.size() ? tempo.measureIndex : 2;
 
     ImGui::BeginDisabled(!enabled);
-    if (ImGui::BeginCombo(id, ShortNames[current], ImGuiComboFlags_HeightLarge)) {
+    if (ImGui::BeginCombo(id, TRS(ShortNames[current]), ImGuiComboFlags_HeightLarge)) {
         for (uint32_t i = 0; i < beatMultiples.size(); i += 1) {
-            if (ImGui::Selectable(ShortNames[i], i == current)) {
+            if (ImGui::Selectable(TRS(ShortNames[i]), i == current)) {
                 tempo.measureIndex = i;
             }
         }
@@ -362,7 +362,7 @@ void TempoOverlay::DrawNoteDivisionSelector(const char* id, bool enabled) noexce
                 ((60.f * 1000.f) / tempo.bpm) * beatMultiples[current]);
         }
         else {
-            ImGui::SetTooltip("%s", "Only used by the Tempo grid. Pick Tempo to set the note spacing.");
+            ImGui::SetTooltip("%s", TRS("Only used by the Tempo grid. Pick Tempo to set the note spacing."));
         }
     }
 }
@@ -377,9 +377,9 @@ void DrawPositionRoundingSelector(const char* id) noexcept
     for (int32_t i = 0; i < 4; i += 1) {
         if (overlayState.SnapPositionStep == Steps[i]) current = i;
     }
-    if (ImGui::BeginCombo(id, Names[current])) {
+    if (ImGui::BeginCombo(id, TRS(Names[current]))) {
         for (int32_t i = 0; i < 4; i += 1) {
-            if (ImGui::Selectable(Names[i], i == current)) overlayState.SnapPositionStep = Steps[i];
+            if (ImGui::Selectable(TRS(Names[i]), i == current)) overlayState.SnapPositionStep = Steps[i];
         }
         ImGui::EndCombo();
     }

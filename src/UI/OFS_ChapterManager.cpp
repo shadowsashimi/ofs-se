@@ -150,7 +150,7 @@ void OFS_ChapterManager::ShowWindow(bool* open) noexcept
             // greys and one pink, and neither of them means "careful".
             else if(chapter.bpm > 0.f) stbsp_snprintf(tempoLabel, sizeof(tempoLabel),
                 chapter.bpmManual ? "%.1f BPM *" : (doubtful ? "%.1f BPM ?" : "%.1f BPM"), chapter.bpm);
-            else stbsp_snprintf(tempoLabel, sizeof(tempoLabel), "measure");
+            else stbsp_snprintf(tempoLabel, sizeof(tempoLabel), TRS("measure"));
 
             if(wasBreak) ImGui::PushStyleColor(ImGuiCol_Text, style.Colors[ImGuiCol_TextDisabled]);
             const bool measureClicked = ImGui::Button(tempoLabel, ImVec2(-1.f, 0.f));
@@ -180,8 +180,8 @@ void OFS_ChapterManager::ShowWindow(bool* open) noexcept
             else if(chapter.bpm > 0.f) {
                 char scaleNote[64] = "";
                 if(chapter.tempoScale > 1.001f || chapter.tempoScale < 0.999f) {
-                    stbsp_snprintf(scaleNote, sizeof(scaleNote), "\n%s: measured as %.1f BPM.",
-                        chapter.tempoScale > 1.f ? "Double time" : "Half time",
+                    stbsp_snprintf(scaleNote, sizeof(scaleNote), TRS("\n%s: measured as %.1f BPM."),
+                        chapter.tempoScale > 1.f ? TRS("Double time") : TRS("Half time"),
                         chapter.bpm / chapter.tempoScale);
                 }
                 OFS::TooltipFmt("Confidence %.0f%%.%s%s\nClick to measure again. Detection trims a "
@@ -668,8 +668,8 @@ void OFS_ChapterManager::showRenameControls(ChapterState& chapterState) noexcept
         ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_ScrollY,
         ImVec2(em * 30.f, listHeight))) {
         ImGui::TableSetupScrollFreeze(0, 1);
-        ImGui::TableSetupColumn("Now");
-        ImGui::TableSetupColumn("Becomes");
+        ImGui::TableSetupColumn(TRS("Now"));
+        ImGui::TableSetupColumn(TRS("Becomes"));
         ImGui::TableHeadersRow();
         for(size_t i = 0; i < renamePreview.size(); i += 1) {
             const auto& chapter = chapterState.chapters[i];

@@ -420,14 +420,14 @@ void OFS_Project::ShowProjectWindow(bool* open) noexcept
         ImGui::PushID(Metadata.title.c_str());
 
         if (IsStandalone()) {
-            ImGui::Text("%s: %s", TR(MEDIA), "none, timeline only");
+            ImGui::Text("%s: %s", TR(MEDIA), TRS("none, timeline only"));
 
             // With no file to take a length from, this is where it is set. The
             // player is told at once so the timeline redraws under the change
             // rather than at the next load.
             int32_t duration = (int32_t)projectState.standaloneDuration;
             ImGui::AlignTextToFramePadding();
-            ImGui::TextDisabled("%s", "Length");
+            ImGui::TextDisabled("%s", TRS("Length"));
             ImGui::SameLine();
             if (OFS::InputDuration("##StandaloneDuration", &duration,
                     (int32_t)MinStandaloneDuration, (int32_t)MaxStandaloneDuration)) {

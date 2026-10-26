@@ -536,10 +536,10 @@ void OFS_PreviewExport::showDialog() noexcept
     ImGui::Spacing();
     ImGui::TextDisabled(TRS("Range"));
     ImGui::SetNextItemWidth(em * 7.f);
-    ImGui::InputFloat("Start (s)", &options.start, 1.f, 10.f, "%.2f");
+    ImGui::InputFloat(TRS("Start (s)"), &options.start, 1.f, 10.f, "%.2f");
     ImGui::SameLine();
     ImGui::SetNextItemWidth(em * 7.f);
-    ImGui::InputFloat("End (s)", &options.end, 1.f, 10.f, "%.2f");
+    ImGui::InputFloat(TRS("End (s)"), &options.end, 1.f, 10.f, "%.2f");
     if (ImGui::SmallButton(TRS("Selection"))) {
         auto active = app->ActiveFunscript();
         if (active && active->SelectionSize() >= 2) {
@@ -634,9 +634,9 @@ void OFS_PreviewExport::showProgress() noexcept
         case Stage::Rendering:
         case Stage::Finishing: {
             const float done = framesTotal > 0 ? (float)framesDone / (float)framesTotal : 0.f;
-            ImGui::TextUnformatted(stage == Stage::Finishing ? "Finishing the file..." : "Rendering the preview...");
+            ImGui::TextUnformatted(stage == Stage::Finishing ? TRS("Finishing the file...") : TRS("Rendering the preview..."));
             char overlay[48];
-            snprintf(overlay, sizeof(overlay), "%d / %d frames", framesDone, framesTotal);
+            snprintf(overlay, sizeof(overlay), TRS("%d / %d frames"), framesDone, framesTotal);
             ImGui::ProgressBar(done, ImVec2(-1.f, 0.f), overlay);
             if (ImGui::Button(TRS("Cancel"))) finish(true);
             break;
@@ -653,7 +653,7 @@ void OFS_PreviewExport::showProgress() noexcept
             break;
         case Stage::Failed:
             ImGui::PushStyleColor(ImGuiCol_Text, OFS_Sashimi::Role().AccentPale);
-            ImGui::TextWrapped("%s", failure.empty() ? "The preview could not be made." : failure.c_str());
+            ImGui::TextWrapped("%s", failure.empty() ? TRS("The preview could not be made.") : failure.c_str());
             ImGui::PopStyleColor();
             if (ImGui::Button(TRS("Close"))) stage = Stage::Idle;
             break;

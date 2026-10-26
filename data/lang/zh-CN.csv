@@ -552,18 +552,26 @@ BEGIN,Begin,开始
 CHAPTER_BINDING_GROUP,Chapters,章节
 ACTION_CREATE_BOOKMARK,Create bookmark,创建书签
 ACTION_CREATE_CHAPTER,Create chapter,创建章节
+#TEXT,"
+%s: measured as %.1f BPM.","
+%s：测得 %.1f BPM。"
 #TEXT," Letting go adds a point at the playhead; Escape cancels. Ctrl drags slowly, Ctrl+Shift snaps to 5. Double click to set it back to the middle.", 松开后在播放头处添加一个点；Escape 取消。按住 Ctrl 慢速拖动，Ctrl+Shift 以 5 为步长吸附。双击可将其恢复到中间。
 #TEXT, Low: the audio may not have a steady beat., 偏低：音频可能没有稳定的节拍。
 #TEXT,"""%s"" has no tempo yet.",“%s”尚无节奏。
 #TEXT,"""%s"" is marked as having no music, so the grid keeps the last tempo it had.",“%s”标记为无音乐，因此网格保持其上一个节奏。
+#TEXT,%.0f ms,%.0f ms
 #TEXT,%.0f ms apart,相隔 %.0f ms
 #TEXT,%.0f units/s,%.0f units/s
 #TEXT,"%.1f BPM becomes %.1f, for a tempo read off a pulse half as fast as the beat. Kept when the chapter is measured again.",%.1f BPM 变为 %.1f，适用于从半速脉冲读出的节奏。重新测量该章节时保留。
 #TEXT,"%.1f BPM becomes %.1f, for a tempo read off a pulse twice as fast as the beat. Kept when the chapter is measured again.",%.1f BPM 变为 %.1f，适用于从双速脉冲读出的节奏。重新测量该章节时保留。
 #TEXT,%.1f s after the end,结束后 %.1f s
 #TEXT,%.1f s of nothing,%.1f s 空白
+#TEXT,%d / %d frames,%d / %d 帧
+#TEXT,%d frames,%d 帧
 #TEXT,"%d lines sent, %.0f a second",已发送 %d 行，每秒 %.0f
 #TEXT,%d of 6 axes driven by a script,6 个轴中有 %d 个由脚本驱动
+#TEXT,%d points across %d chapters.,%d 个点，分布在 %d 个章节。
+#TEXT,"%d points across %s, at %.1f BPM.",%d 个点，位于 %s，%.1f BPM。
 #TEXT,%d sent,已发送 %d
 #TEXT,"%d to look at in ""%s""",有 %d 处需查看（“%s”）
 #TEXT,"%d too fast, %d too close, %d long gaps, %d past the end",%d 处过快，%d 处过近，%d 处长间隔，%d 处超出结尾
@@ -594,7 +602,9 @@ ACTION_CREATE_CHAPTER,Create chapter,创建章节
 #TEXT,A point every,每隔
 #TEXT,"A short video of the script for sharing: the video with the simulator, the tracks and the heatmap over it, as an MP4, WebP or GIF.",用于分享的脚本短视频：视频叠加模拟器、轨道和热图，输出为 MP4、WebP 或 GIF。
 #TEXT,"A strip of the showing tracks, up to four, scrolling past a playhead.",显示中的轨道条带（最多四条），在播放头下滚动经过。
+#TEXT,A timeline of a fixed length with nothing playing behind it.,一条固定长度的时间轴，后面不播放任何内容。
 #TEXT,"A video with the sound. Plays everywhere, and uploads to EroScripts as it is.",带声音的视频。到处都能播放，可直接上传到 EroScripts。
+#TEXT,Action,操作
 #TEXT,Add,添加
 #TEXT,Add another binding.,添加另一个快捷键。
 #TEXT,Add its tracks,添加其轨道
@@ -617,8 +627,10 @@ ACTION_CREATE_CHAPTER,Create chapter,创建章节
 #TEXT,Apply,应用
 #TEXT,Apply to tempo grid,应用到节奏网格
 #TEXT,Armed,已就绪
+#TEXT,At,位置
 #TEXT,At playhead,在播放头处
 #TEXT,At the playhead,播放头处
+#TEXT,Average speed,平均速度
 #TEXT,Axes,轴
 #TEXT,Axis,轴
 #TEXT,Axis readout,轴读数
@@ -629,10 +641,12 @@ ACTION_CREATE_CHAPTER,Create chapter,创建章节
 #TEXT,Beat fill,节拍填充
 #TEXT,Beat ticks,节拍刻度
 #TEXT,Beats,节拍
+#TEXT,Becomes,改为
 #TEXT,Before using it on yourself:,在自己身上使用之前：
 #TEXT,Before you connect,连接之前
 #TEXT,"Below 150Hz, which is usually the kick and the bass line. Reads the audio again.",150Hz 以下，通常是底鼓和贝斯。将重新读取音频。
 #TEXT,Between the first and the last selected point.,从第一个到最后一个选中点之间。
+#TEXT,Bindings,快捷键
 #TEXT,Border width (px),边框宽度 (px)
 #TEXT,Both,两者
 #TEXT,Both channels together.,两个声道合并。
@@ -674,6 +688,7 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,Devices,设备
 #TEXT,Discard,放弃
 #TEXT,Disconnect,断开连接
+#TEXT,Double time,双倍速
 #TEXT,Double time (x2),双倍速 (x2)
 #TEXT,Double time x2,双倍速 x2
 #TEXT,Doubles the tempo.,节奏加倍。
@@ -685,6 +700,7 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,Each colour starts at its speed and blends into the next.,每种颜色从其速度开始，渐变到下一种。
 #TEXT,Easing home,缓慢归位
 #TEXT,Easter egg,彩蛋
+#TEXT,End (s),结束 (s)
 #TEXT,EroScripts,EroScripts
 #TEXT,"Error:
 %s","错误：
@@ -695,7 +711,9 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,"Every track in the project: show or hide it, choose which are edited, add, load and remove them.",项目中的所有轨道：显示或隐藏、选择要编辑的轨道、添加、加载和删除。
 #TEXT,Everything,全部
 #TEXT,Everything back to its rest position.,全部回到静止位置。
+#TEXT,Export for device...,为设备导出...
 #TEXT,Export preview video,导出预览视频
+#TEXT,Export preview video...,导出预览视频...
 #TEXT,Export...,导出...
 #TEXT,Extend by,扩展量
 #TEXT,Extra line width (px),额外线宽 (px)
@@ -705,7 +723,9 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,Fastest stroke (units/s),最快行程 (units/s)
 #TEXT,Figure 8,8 字形
 #TEXT,Fill,填充
+#TEXT,"Filter by action, group or key, e.g. Ctrl",按操作、分组或按键筛选，例如 Ctrl
 #TEXT,"Fine adjustment of the same bar line, for when it is out by less than a beat.",微调同一小节线，用于偏差不到一拍时。
+#TEXT,Finishing the file...,正在完成文件...
 #TEXT,"Fire and forget, which is what most wifi firmware listens for.",发送即不管，大多数 wifi 固件都这样监听。
 #TEXT,Fit to video,适应视频
 #TEXT,Fixed bottom,固定底部
@@ -734,6 +754,7 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,Gentle,柔和
 #TEXT,Go back to the settings OFS ships with.,恢复 OFS 自带的设置。
 #TEXT,Grid,网格
+#TEXT,Half time,半速
 #TEXT,Half time (/2),半速 (/2)
 #TEXT,Half time /2,半速 /2
 #TEXT,Halves the tempo.,节奏减半。
@@ -743,8 +764,10 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,Heatmap size,热图大小
 #TEXT,Height (% of the video),高度（视频的 %）
 #TEXT,Height of the waveform. Raise it for quiet audio.,波形高度。音频较安静时可调高。
+#TEXT,Hide tab,隐藏标签
 #TEXT,Hide this track. Bring it back from the Tracks panel.,隐藏此轨道。可在轨道面板中恢复。
 #TEXT,Hide toolbar,隐藏工具栏
+#TEXT,Highest,最高
 #TEXT,Highlight above (units/s),高亮阈值 (units/s)
 #TEXT,Highlight ring,高亮圆环
 #TEXT,How OFS looks and how hard it works to draw itself.,OFS 的外观以及绘制界面的性能设置。
@@ -754,6 +777,7 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,"How far roll, pitch, surge and sway move the model at the ends of their range. Stroke and twist are not affected. 70 is about how far a real machine moves; 100 is how far the model used to.",横滚、俯仰、前后和左右在其范围两端时模型的移动幅度。不影响行程和扭转。70 约等于真实设备的幅度；100 是模型以前的幅度。
 #TEXT,"How long an axis waits, with nothing driving it, before it goes back to its rest position. Nothing drives an axis while the playhead is outside its script, or while playback is paused.",轴在无驱动时等待多久后回到静止位置。播放头位于脚本范围之外或播放暂停时，轴都无驱动。
 #TEXT,How long it takes getting there.,到达那里所需的时间。
+#TEXT,How much,程度
 #TEXT,How much of its depth the quietest passage of the selection keeps. The loudest always keeps all of it.,选区中最安静的片段保留多少深度。最响的部分始终保留全部深度。
 #TEXT,How much of the motion gathers at the bottom of the stroke. 0 moves as much at the top as at the bottom; 100 does not move at the top at all.,运动集中在行程底部的程度。0 表示顶部和底部移动幅度相同；100 表示顶部完全不动。
 #TEXT,How much of the video's height the simulator takes up.,模拟器占视频高度的比例。
@@ -794,6 +818,7 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,Longest gap (s),最长间隔 (s)
 #TEXT,Look for devices,查找设备
 #TEXT,Loudness,响度
+#TEXT,Lowest,最低
 #TEXT,MP4,MP4
 #TEXT,Machine,设备
 #TEXT,Make waveform,生成波形
@@ -820,6 +845,7 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,Mute.,静音。
 #TEXT,Muted,已静音
 #TEXT,Name,名称
+#TEXT,Name for this pattern,此图案的名称
 #TEXT,"Names every chapter from where it falls and its tempo: Track 1 - 120 BPM, Intro, Outro or Break. Shows what will change before anything does.",根据位置和节奏为每个章节命名：Track 1 - 120 BPM、Intro、Outro 或 Break。更改前会先显示将变更的内容。
 #TEXT,Names typed by hand are replaced too. This cannot be undone.,手动输入的名称也会被替换。此操作无法撤销。
 #TEXT,Nearest 10,最接近的 10
@@ -832,6 +858,8 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,"No chapters yet. Detect tracks and chapters, above, splits the media where the music starts, stops or changes tempo, and measures each part. A chapter can also be started by hand at the playhead with the Create chapter binding, found in Options > Keys.",尚无章节。上方的“检测曲目和章节”会在音乐开始、停止或变换节奏处分割媒体，并测量每一部分。也可以使用“创建章节”绑定在播放头处手动开始章节，见 选项 > 按键。
 #TEXT,No saved layouts yet,尚无已保存的布局
 #TEXT,No serial ports found.,未找到串口。
+#TEXT,"None yet. Look for devices, or pair one in Intiface.",还没有。请搜索设备，或在 Intiface 中配对。
+#TEXT,Not connected.,未连接。
 #TEXT,Note,音符
 #TEXT,Note length between points. A point every quarter note is a stroke every two beats.,点之间的音符时值。每个四分音符一个点，即每两拍一个行程。
 #TEXT,Note spacing,音符间距
@@ -840,15 +868,18 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,Nothing selected in the %d edited lanes,%d 条编辑中的通道中未选中任何内容
 #TEXT,"Nothing to report in ""%s"".",“%s”中没有需要报告的内容。
 #TEXT,"Nothing to undo yet. Each edit is listed here as it is made, newest first, with repeats of the same edit counted together.",尚无可撤销的操作。每次编辑都会在此列出，最新的在前，相同编辑的重复会合并计数。
+#TEXT,Now,当前
 #TEXT,"Of each pair too close together, keeps the one that leaves the shape closer to what it was.",对于每对过近的点，保留使形状更接近原样的那个。
 #TEXT,Off,关
 #TEXT,Offset (s),偏移 (s)
+#TEXT,On,启用
 #TEXT,One,单色
 #TEXT,"One light grey, whatever the speed.",一种浅灰色，不论速度。
 #TEXT,"One point, at %.3f s and %d.",一个点，位于 %.3f s，值 %d。
 #TEXT,One way at the bottom of each stroke and the other way at the top.,每个行程的底部朝一个方向，顶部朝另一个方向。
 #TEXT,One way at the bottom of one stroke and the other way at the bottom of the next.,一个行程的底部朝一个方向，下一个行程的底部朝另一个方向。
 #TEXT,"Only the stroke axis is loaded, so the model only moves up and down. Add .surge, .sway, .twist, .roll or .pitch scripts to the project, from Project > Add, to drive the rest.",只加载了行程轴，因此模型只会上下移动。从 项目 > 添加 向项目添加 .surge、.sway、.twist、.roll 或 .pitch 脚本以驱动其余轴。
+#TEXT,Only used by the Tempo grid. Pick Tempo to set the note spacing.,仅用于节奏网格。选择节奏以设置音符间距。
 #TEXT,Opacity,不透明度
 #TEXT,Open a video or a script to see its tracks.,打开视频或脚本以查看其轨道。
 #TEXT,Open a video or audio file to generate its waveform.,打开视频或音频文件以生成波形。
@@ -871,6 +902,7 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,Play.,播放。
 #TEXT,Playback speed. Type one and press Enter.,播放速度。输入数值后按 Enter。
 #TEXT,Plays the script on a real device through Intiface Central.,通过 Intiface Central 在真实设备上播放脚本。
+#TEXT,Points,点数
 #TEXT,Port,端口
 #TEXT,Pose with handles (experimental),用手柄摆放姿态（实验性）
 #TEXT,"Positive pushes every stroke's top up and bottom down by this much, negative pulls them in towards the middle.",正值将每个行程的顶部上推、底部下推此量，负值则向中间收拢。
@@ -915,11 +947,14 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,Rename %d chapters?,重命名 %d 个章节？
 #TEXT,Rename chapters,重命名章节
 #TEXT,Rename chapters...,重命名章节...
+#TEXT,Rendering the preview...,正在渲染预览...
 #TEXT,Replace what is there,替换已有内容
 #TEXT,Replaces the layout saved with this name.,替换以此名称保存的布局。
 #TEXT,Reset to default layout,恢复默认布局
+#TEXT,Rest,静止位
 #TEXT,Reverse,反向
 #TEXT,Right,右
+#TEXT,Rod colour,推杆颜色
 #TEXT,Rod stiffness (%),推杆硬度 (%)
 #TEXT,Roll,横滚
 #TEXT,"Rotates the grid back by one beat, for when the bar lines are landing on the wrong beat of the bar.",将网格后移一拍，用于小节线落在小节中错误节拍上时。
@@ -937,6 +972,7 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,Save text to translate,保存待翻译文本
 #TEXT,Saved %s,已保存 %s
 #TEXT,Scale with stroke length,按行程长度缩放
+#TEXT,"Scaled %d points, quietest to %d%% of their depth.",已缩放 %d 个点，最安静处缩至其深度的 %d%%。
 #TEXT,Scales the selected strokes by how loud the audio is under them.,按其下方音频的响度缩放选中的行程。
 #TEXT,"Scales the selected strokes by how loud the audio is under them. Quiet passages end up shallower, loud ones keep their full depth.",按其下方音频的响度缩放选中的行程。安静的片段会变浅，响亮的保持完整深度。
 #TEXT,"Scans the audio, lays a chapter over each track and measures its tempo. The grid then follows whichever chapter the playhead is in.",扫描音频，在每首曲目上放置一个章节并测量其节奏。之后网格会跟随播放头所在的章节。
@@ -961,6 +997,7 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,Show,显示
 #TEXT,Show in folder,在文件夹中显示
 #TEXT,Show rod,显示推杆
+#TEXT,"Show tab, to move it",显示标签，以便移动
 #TEXT,Shown in the timeline.,显示在时间轴中。
 #TEXT,"Shows the toolbar's tab. Drag the tab to dock the toolbar somewhere else, such as the right side, or out on its own.",显示工具栏的标签。拖动标签可将工具栏停靠到其他位置，如右侧，或单独浮动。
 #TEXT,Shrink towards,收缩方向
@@ -968,12 +1005,15 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,Simplify,简化
 #TEXT,Simplify...,简化...
 #TEXT,Simulator,模拟器
+#TEXT,Since last point,距上一个点
 #TEXT,Size of the model relative to the simulator's length.,模型相对于模拟器长度的大小。
 #TEXT,Slow the fast ones down,放慢过快的行程
 #TEXT,"Slow to fast in soft grey, teal, amber and red, for long sessions.",从慢到快依次为柔灰、青绿、琥珀和红色，适合长时间使用。
 #TEXT,Slower by a tenth.,减慢十分之一。
 #TEXT,Small and quick.,小而快。
 #TEXT,Snap,吸附
+#TEXT,"Snap times onto a beat tick, a hit found in the waveform, when one is close. Ahead of the grid. Hold Alt to place one point freely.",在附近有节拍标记（波形中检测到的击打）时，将时间吸附到它上面。优先于网格。按住 Alt 可自由放置一个点。
+#TEXT,Snap times to the grid lines. Hold Alt to place one point off the grid.,将时间吸附到网格线。按住 Alt 可在网格外放置一个点。
 #TEXT,Snap to beats,吸附到节拍
 #TEXT,Snapping,吸附
 #TEXT,"Snaps points placed or dragged with the mouse onto a beat tick when one is close, ahead of the grid. Needs the waveform and its beat ticks.",用鼠标放置或拖动的点在接近节拍刻度时吸附到它上面，优先于网格。需要波形及其节拍刻度。
@@ -982,7 +1022,10 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,"Snaps points placed or dragged with the mouse onto the grid of the current mode: frames, or the tempo grid's division. Hold Alt to place one point off the grid.",将用鼠标放置或拖动的点吸附到当前模式的网格上：帧，或节奏网格的细分。按住 Alt 可在网格外放置单个点。
 #TEXT,"Spacing of the tempo grid's lines, as a note length.",节奏网格线的间距，以音符时值表示。
 #TEXT,"Spacing of the tempo grid's lines: 1/4 is a line every quarter note, 1/8 every eighth note, and so on. At this tempo, a line every %.0f ms.",节奏网格线的间距：1/4 为每个四分音符一条线，1/8 为每个八分音符一条，以此类推。在此节奏下，每 %.0f ms 一条线。
+#TEXT,Span,跨度
 #TEXT,Speed,速度
+#TEXT,Speed cap,速度上限
+#TEXT,Start (s),开始 (s)
 #TEXT,Start at the bottom,从底部开始
 #TEXT,Start with a low speed limit and narrow travel limits.,从较低的速度限制和较窄的行程限制开始。
 #TEXT,"Starting points, not a promise about any particular device. Check what yours does and set the numbers to match.",仅作为起点，不代表任何特定设备。请检查你的设备表现并相应设置数值。
@@ -1026,6 +1069,7 @@ to it or exported are lost. This can't be undone.","文件仍保留在磁盘上�
 #TEXT,The part of the device's travel the script is mapped into.,脚本映射到设备行程中的部分。
 #TEXT,The playhead is before the first point. Move past it to measure the stroke it is in.,播放头在第一个点之前。移过它才能测量所在的行程。
 #TEXT,"The playhead is between chapters, so the grid keeps the last tempo it had.",播放头位于章节之间，因此网格保持其上一个节奏。
+#TEXT,The preview could not be made.,无法生成预览。
 #TEXT,The project's first script is the stroke.,项目的第一个脚本即为行程。
 #TEXT,The right channel alone. Reads the audio again.,仅右声道。将重新读取音频。
 #TEXT,"The row of mode, grid, snap and simulator choices under the menu bar. Hidden, the Mode panel and the Simulator window show the same choices.",菜单栏下方的模式、网格、吸附和模拟器选项栏。隐藏后，“模式”面板和“模拟器”窗口显示相同的选项。
@@ -1037,6 +1081,7 @@ to it or exported are lost. This can't be undone.","文件仍保留在磁盘上�
 #TEXT,The whole mix.,完整混音。
 #TEXT,"The whole script's heatmap along the bottom, with a mark at the moment shown.",底部显示整个脚本的热图，并标出当前时刻。
 #TEXT,Theme,主题
+#TEXT,There is no grid to snap to. Pick Frame or Tempo.,没有可吸附的网格。请选择帧或节奏。
 #TEXT,Thin out the close ones,稀疏过近的点
 #TEXT,This action has no binding yet.,此操作尚未绑定快捷键。
 #TEXT,This script has no picture to show; the preview has a plain background.,此脚本没有可显示的画面；预览使用纯色背景。
@@ -1052,6 +1097,7 @@ to it or exported are lost. This can't be undone.","文件仍保留在磁盘上�
 #TEXT,Top,顶部
 #TEXT,Top + front,上 + 前
 #TEXT,Top + side,上 + 侧
+#TEXT,Top speed,最高速度
 #TEXT,Tops stay put and bottoms come up.,顶部不动，底部上升。
 #TEXT,Tracks,轨道
 #TEXT,Try it first with nobody attached.,先在无人连接的情况下试用。
@@ -1077,6 +1123,7 @@ the Mode panel shows the mode and grid choices.","视图 > 工具栏 可恢复�
 #TEXT,Waveform height,波形高度
 #TEXT,Waveform of,波形：
 #TEXT,WebP,WebP
+#TEXT,What,内容
 #TEXT,What the lines between points are coloured by their speed. The heatmap keeps EroScripts' colours whichever is picked.,点之间的线条按速度着色的方式。无论选择哪种，热图都保持 EroScripts 的配色。
 #TEXT,"What the lines on the timeline mark, and what points snap to.",时间轴上的线标记什么，以及点吸附到什么。
 #TEXT,"What the simulator draws. Its size, placement and colours are set in the Simulator panel itself, where the result can be seen as it changes.",模拟器绘制的内容。其大小、位置和颜色在模拟器面板中设置，可实时看到效果。
@@ -1102,7 +1149,13 @@ the Mode panel shows the mode and grid choices.","视图 > 工具栏 可恢复�
 #TEXT,You use it at your own risk. This is only shown once.,使用风险自负。此提示只显示一次。
 #TEXT,everyNth: %d,everyNth: %d
 #TEXT,flip,翻转
+#TEXT,"following ""%s""",跟随“%s”
+#TEXT,"following ""%s"", set by hand",跟随“%s”，手动设置
 #TEXT,hold a handle,按住一个手柄
+#TEXT,measure,测量
+#TEXT,"none, timeline only",无，仅时间轴
+#TEXT,off,关
+#TEXT,past the last point,最后一个点之后
 #TEXT,pitch,俯仰
 #TEXT,"play, then hold a handle",播放，然后按住一个手柄
 #TEXT,px,px

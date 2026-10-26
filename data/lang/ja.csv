@@ -552,18 +552,26 @@ BEGIN,Begin,開始
 CHAPTER_BINDING_GROUP,Chapters,チャプター
 ACTION_CREATE_BOOKMARK,Create bookmark,ブックマークを作成
 ACTION_CREATE_CHAPTER,Create chapter,チャプターを作成
+#TEXT,"
+%s: measured as %.1f BPM.","
+%s: 測定値は %.1f BPM。"
 #TEXT," Letting go adds a point at the playhead; Escape cancels. Ctrl drags slowly, Ctrl+Shift snaps to 5. Double click to set it back to the middle.", 離すと再生ヘッドにポイントを追加します。Escape でキャンセル。Ctrl でゆっくりドラッグ、Ctrl+Shift で 5 刻みにスナップ。ダブルクリックで中央に戻します。
 #TEXT, Low: the audio may not have a steady beat., 低い: 音声に安定したビートがない可能性があります。
 #TEXT,"""%s"" has no tempo yet.","""%s"" にはまだテンポがありません。"
 #TEXT,"""%s"" is marked as having no music, so the grid keeps the last tempo it had.","""%s"" は音楽なしに設定されているため、グリッドは直前のテンポを維持します。"
+#TEXT,%.0f ms,%.0f ms
 #TEXT,%.0f ms apart,間隔 %.0f ms
 #TEXT,%.0f units/s,%.0f units/s
 #TEXT,"%.1f BPM becomes %.1f, for a tempo read off a pulse half as fast as the beat. Kept when the chapter is measured again.",%.1f BPM を %.1f にします。ビートの半分の速さのパルスからテンポを読み取った場合用です。チャプターを再測定しても維持されます。
 #TEXT,"%.1f BPM becomes %.1f, for a tempo read off a pulse twice as fast as the beat. Kept when the chapter is measured again.",%.1f BPM を %.1f にします。ビートの 2 倍の速さのパルスからテンポを読み取った場合用です。チャプターを再測定しても維持されます。
 #TEXT,%.1f s after the end,終了から %.1f s 後
 #TEXT,%.1f s of nothing,%.1f s の空白
+#TEXT,%d / %d frames,%d / %d フレーム
+#TEXT,%d frames,%d フレーム
 #TEXT,"%d lines sent, %.0f a second",%d 行送信、毎秒 %.0f
 #TEXT,%d of 6 axes driven by a script,6 軸中 %d 軸をスクリプトで駆動
+#TEXT,%d points across %d chapters.,%d 個のポイント（%d チャプター）。
+#TEXT,"%d points across %s, at %.1f BPM.",%d 個のポイント（%s、%.1f BPM）。
 #TEXT,%d sent,%d 送信済み
 #TEXT,"%d to look at in ""%s""","確認箇所 %d 件 (""%s"")"
 #TEXT,"%d too fast, %d too close, %d long gaps, %d past the end",速すぎ %d、近すぎ %d、長い空白 %d、終了後 %d
@@ -594,7 +602,9 @@ ACTION_CREATE_CHAPTER,Create chapter,チャプターを作成
 #TEXT,A point every,ポイントの間隔
 #TEXT,"A short video of the script for sharing: the video with the simulator, the tracks and the heatmap over it, as an MP4, WebP or GIF.",共有用のスクリプトの短い動画です。動画にシミュレーター、トラック、ヒートマップを重ね、MP4、WebP、GIF で出力します。
 #TEXT,"A strip of the showing tracks, up to four, scrolling past a playhead.",表示中のトラック (最大 4 つ) の帯で、再生ヘッドの下をスクロールします。
+#TEXT,A timeline of a fixed length with nothing playing behind it.,固定の長さのタイムライン。背後で何も再生しません。
 #TEXT,"A video with the sound. Plays everywhere, and uploads to EroScripts as it is.",音声付きの動画です。どこでも再生でき、そのまま EroScripts にアップロードできます。
+#TEXT,Action,アクション
 #TEXT,Add,追加
 #TEXT,Add another binding.,別の割り当てを追加します。
 #TEXT,Add its tracks,トラックを追加
@@ -617,8 +627,10 @@ ACTION_CREATE_CHAPTER,Create chapter,チャプターを作成
 #TEXT,Apply,適用
 #TEXT,Apply to tempo grid,テンポグリッドに適用
 #TEXT,Armed,待機中
+#TEXT,At,位置
 #TEXT,At playhead,再生ヘッド位置
 #TEXT,At the playhead,再生ヘッドの位置
+#TEXT,Average speed,平均速度
 #TEXT,Axes,軸
 #TEXT,Axis,軸
 #TEXT,Axis readout,軸の数値表示
@@ -629,10 +641,12 @@ ACTION_CREATE_CHAPTER,Create chapter,チャプターを作成
 #TEXT,Beat fill,ビートで埋める
 #TEXT,Beat ticks,ビート目盛り
 #TEXT,Beats,ビート
+#TEXT,Becomes,変更後
 #TEXT,Before using it on yourself:,ご自身で使用する前に:
 #TEXT,Before you connect,接続する前に
 #TEXT,"Below 150Hz, which is usually the kick and the bass line. Reads the audio again.",150Hz 未満 (通常はキックとベースライン) を使用します。音声を再読み込みします。
 #TEXT,Between the first and the last selected point.,最初と最後の選択ポイントの間。
+#TEXT,Bindings,割り当て
 #TEXT,Border width (px),枠線の幅 (px)
 #TEXT,Both,両方
 #TEXT,Both channels together.,両チャンネルを合わせて使用します。
@@ -674,6 +688,7 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,Devices,デバイス
 #TEXT,Discard,破棄
 #TEXT,Disconnect,切断
+#TEXT,Double time,倍速
 #TEXT,Double time (x2),倍速 (x2)
 #TEXT,Double time x2,倍速 x2
 #TEXT,Doubles the tempo.,テンポを2倍にします。
@@ -685,6 +700,7 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,Each colour starts at its speed and blends into the next.,各色はその速度から始まり、次の色へと変化します。
 #TEXT,Easing home,ホームへ戻る
 #TEXT,Easter egg,イースターエッグ
+#TEXT,End (s),終了 (s)
 #TEXT,EroScripts,EroScripts
 #TEXT,"Error:
 %s","エラー:
@@ -695,7 +711,9 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,"Every track in the project: show or hide it, choose which are edited, add, load and remove them.",プロジェクト内のすべてのトラック: 表示/非表示、編集対象の選択、追加、読み込み、削除を行います。
 #TEXT,Everything,すべて
 #TEXT,Everything back to its rest position.,すべてを休止位置に戻します。
+#TEXT,Export for device...,デバイス向けに書き出す...
 #TEXT,Export preview video,プレビュー動画を書き出す
+#TEXT,Export preview video...,プレビュー動画を書き出す...
 #TEXT,Export...,書き出し...
 #TEXT,Extend by,拡張量
 #TEXT,Extra line width (px),追加の線の幅 (px)
@@ -705,7 +723,9 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,Fastest stroke (units/s),最速ストローク (units/s)
 #TEXT,Figure 8,8 の字
 #TEXT,Fill,塗りつぶし
+#TEXT,"Filter by action, group or key, e.g. Ctrl",アクション・グループ・キーで絞り込み（例: Ctrl）
 #TEXT,"Fine adjustment of the same bar line, for when it is out by less than a beat.",同じ小節線の微調整です。ずれが 1 ビート未満のときに使います。
+#TEXT,Finishing the file...,ファイルを仕上げています...
 #TEXT,"Fire and forget, which is what most wifi firmware listens for.",送りっぱなし。ほとんどの Wi-Fi ファームウェアがこの方式で待ち受けます。
 #TEXT,Fit to video,動画に合わせる
 #TEXT,Fixed bottom,下側を固定
@@ -734,6 +754,7 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,Gentle,穏やか
 #TEXT,Go back to the settings OFS ships with.,OFS の初期設定に戻します。
 #TEXT,Grid,グリッド
+#TEXT,Half time,半速
 #TEXT,Half time (/2),半分の速さ (/2)
 #TEXT,Half time /2,半分の速さ /2
 #TEXT,Halves the tempo.,テンポを半分にします。
@@ -743,8 +764,10 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,Heatmap size,ヒートマップのサイズ
 #TEXT,Height (% of the video),高さ (動画に対する %)
 #TEXT,Height of the waveform. Raise it for quiet audio.,波形の高さです。音声が小さい場合は上げてください。
+#TEXT,Hide tab,タブを隠す
 #TEXT,Hide this track. Bring it back from the Tracks panel.,このトラックを隠します。トラックパネルから戻せます。
 #TEXT,Hide toolbar,ツールバーを隠す
+#TEXT,Highest,最高
 #TEXT,Highlight above (units/s),強調表示する速度 (units/s)
 #TEXT,Highlight ring,強調リング
 #TEXT,How OFS looks and how hard it works to draw itself.,OFS の見た目と、描画にかける負荷。
@@ -754,6 +777,7 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,"How far roll, pitch, surge and sway move the model at the ends of their range. Stroke and twist are not affected. 70 is about how far a real machine moves; 100 is how far the model used to.",軸の範囲の端でロール、ピッチ、サージ、スウェイがモデルを動かす量です。ストロークとツイストには影響しません。70 が実機の動きに近く、100 が従来のモデルの動きです。
 #TEXT,"How long an axis waits, with nothing driving it, before it goes back to its rest position. Nothing drives an axis while the playhead is outside its script, or while playback is paused.",軸を動かすものがない状態で、休止位置に戻るまでの待ち時間です。再生ヘッドがスクリプトの範囲外にあるときや再生が一時停止中のときは、軸は動かされません。
 #TEXT,How long it takes getting there.,そこへ到達するまでの時間です。
+#TEXT,How much,程度
 #TEXT,How much of its depth the quietest passage of the selection keeps. The loudest always keeps all of it.,選択範囲で最も静かな部分が保つ深さの割合です。最も大きな部分は常に全体を保ちます。
 #TEXT,How much of the motion gathers at the bottom of the stroke. 0 moves as much at the top as at the bottom; 100 does not move at the top at all.,動きをストロークの下側にどれだけ集めるかです。0 は上下とも同じだけ動き、100 は上側では全く動きません。
 #TEXT,How much of the video's height the simulator takes up.,シミュレーターが動画の高さに占める割合です。
@@ -794,6 +818,7 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,Longest gap (s),最長の空白 (s)
 #TEXT,Look for devices,デバイスを検索
 #TEXT,Loudness,音量
+#TEXT,Lowest,最低
 #TEXT,MP4,MP4
 #TEXT,Machine,機種
 #TEXT,Make waveform,波形を作成
@@ -820,6 +845,7 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,Mute.,ミュート。
 #TEXT,Muted,ミュート
 #TEXT,Name,名前
+#TEXT,Name for this pattern,このパターンの名前
 #TEXT,"Names every chapter from where it falls and its tempo: Track 1 - 120 BPM, Intro, Outro or Break. Shows what will change before anything does.",位置とテンポから全チャプターに名前を付けます (Track 1 - 120 BPM、Intro、Outro、Break)。変更前に内容を表示します。
 #TEXT,Names typed by hand are replaced too. This cannot be undone.,手入力した名前も置き換えられます。元に戻せません。
 #TEXT,Nearest 10,10 単位
@@ -832,6 +858,8 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,"No chapters yet. Detect tracks and chapters, above, splits the media where the music starts, stops or changes tempo, and measures each part. A chapter can also be started by hand at the playhead with the Create chapter binding, found in Options > Keys.",チャプターはまだありません。上の「トラックとチャプターを検出」で、音楽の開始・停止・テンポ変化の位置でメディアを分割し、各部分を測定します。「オプション > キー」にある「チャプターを作成」の割り当てで、再生ヘッドから手動でチャプターを開始することもできます。
 #TEXT,No saved layouts yet,保存されたレイアウトはまだありません
 #TEXT,No serial ports found.,シリアルポートが見つかりません。
+#TEXT,"None yet. Look for devices, or pair one in Intiface.",まだありません。デバイスを探すか、Intiface でペアリングしてください。
+#TEXT,Not connected.,未接続。
 #TEXT,Note,音符
 #TEXT,Note length between points. A point every quarter note is a stroke every two beats.,ポイント間の音符の長さです。4 分音符ごとにポイントを置くと、2 ビートごとに 1 ストロークになります。
 #TEXT,Note spacing,音符の間隔
@@ -840,15 +868,18 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,Nothing selected in the %d edited lanes,編集中の %d レーンでは何も選択されていません
 #TEXT,"Nothing to report in ""%s"".","""%s"" に報告する問題はありません。"
 #TEXT,"Nothing to undo yet. Each edit is listed here as it is made, newest first, with repeats of the same edit counted together.",元に戻す操作はまだありません。編集のたびに新しい順でここに表示され、同じ編集の繰り返しはまとめて数えられます。
+#TEXT,Now,現在
 #TEXT,"Of each pair too close together, keeps the one that leaves the shape closer to what it was.",近すぎる 2 点のうち、形が元に近くなる方を残します。
 #TEXT,Off,オフ
 #TEXT,Offset (s),オフセット (s)
+#TEXT,On,有効
 #TEXT,One,単色
 #TEXT,"One light grey, whatever the speed.",速度に関係なく薄いグレー 1 色。
 #TEXT,"One point, at %.3f s and %d.",ポイント 1 個 (%.3f s、%d)。
 #TEXT,One way at the bottom of each stroke and the other way at the top.,各ストロークの下で一方向、上で逆方向。
 #TEXT,One way at the bottom of one stroke and the other way at the bottom of the next.,あるストロークの下で一方向、次のストロークの下で逆方向。
 #TEXT,"Only the stroke axis is loaded, so the model only moves up and down. Add .surge, .sway, .twist, .roll or .pitch scripts to the project, from Project > Add, to drive the rest.",ストローク軸のみ読み込まれているため、モデルは上下にしか動きません。残りを動かすには「プロジェクト > 追加」から .surge、.sway、.twist、.roll、.pitch スクリプトを追加してください。
+#TEXT,Only used by the Tempo grid. Pick Tempo to set the note spacing.,テンポグリッドでのみ使用します。音符の間隔を設定するにはテンポを選んでください。
 #TEXT,Opacity,不透明度
 #TEXT,Open a video or a script to see its tracks.,トラックを表示するには動画またはスクリプトを開いてください。
 #TEXT,Open a video or audio file to generate its waveform.,波形を生成するには動画または音声ファイルを開いてください。
@@ -871,6 +902,7 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,Play.,再生。
 #TEXT,Playback speed. Type one and press Enter.,再生速度。入力して Enter を押してください。
 #TEXT,Plays the script on a real device through Intiface Central.,Intiface Central を通じて実際のデバイスでスクリプトを再生します。
+#TEXT,Points,ポイント数
 #TEXT,Port,ポート
 #TEXT,Pose with handles (experimental),ハンドルで操作 (試験的)
 #TEXT,"Positive pushes every stroke's top up and bottom down by this much, negative pulls them in towards the middle.",正の値は各ストロークの上端をこの分だけ上げ、下端を下げます。負の値は中央へ寄せます。
@@ -915,11 +947,14 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,Rename %d chapters?,%d 個のチャプターの名前を変更しますか?
 #TEXT,Rename chapters,チャプター名を変更
 #TEXT,Rename chapters...,チャプター名を変更...
+#TEXT,Rendering the preview...,プレビューをレンダリングしています...
 #TEXT,Replace what is there,既存の内容を置き換える
 #TEXT,Replaces the layout saved with this name.,この名前で保存されたレイアウトを置き換えます。
 #TEXT,Reset to default layout,既定のレイアウトに戻す
+#TEXT,Rest,待機位置
 #TEXT,Reverse,反転
 #TEXT,Right,右
+#TEXT,Rod colour,ロッドの色
 #TEXT,Rod stiffness (%),ロッドの硬さ (%)
 #TEXT,Roll,ロール
 #TEXT,"Rotates the grid back by one beat, for when the bar lines are landing on the wrong beat of the bar.",小節線が小節内の誤ったビートに来ている場合に、グリッドを 1 ビート戻します。
@@ -937,6 +972,7 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,Save text to translate,翻訳用テキストを保存
 #TEXT,Saved %s,%s を保存しました
 #TEXT,Scale with stroke length,ストロークの長さに比例
+#TEXT,"Scaled %d points, quietest to %d%% of their depth.",%d 個のポイントを調整しました。最も静かな部分は深さの %d%% です。
 #TEXT,Scales the selected strokes by how loud the audio is under them.,選択したストロークを、その部分の音声の大きさに応じてスケーリングします。
 #TEXT,"Scales the selected strokes by how loud the audio is under them. Quiet passages end up shallower, loud ones keep their full depth.",選択したストロークを、その部分の音声の大きさに応じてスケーリングします。静かな部分は浅く、大きな部分は深さをそのまま保ちます。
 #TEXT,"Scans the audio, lays a chapter over each track and measures its tempo. The grid then follows whichever chapter the playhead is in.",音声をスキャンし、各曲にチャプターを置いてテンポを測定します。グリッドは再生ヘッドのあるチャプターに追従します。
@@ -961,6 +997,7 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,Show,表示
 #TEXT,Show in folder,フォルダーで表示
 #TEXT,Show rod,ロッドを表示
+#TEXT,"Show tab, to move it",タブを表示（移動用）
 #TEXT,Shown in the timeline.,タイムラインに表示されます。
 #TEXT,"Shows the toolbar's tab. Drag the tab to dock the toolbar somewhere else, such as the right side, or out on its own.",ツールバーのタブを表示します。タブをドラッグすると、右側など別の場所にドッキングしたり、独立させたりできます。
 #TEXT,Shrink towards,縮める方向
@@ -968,12 +1005,15 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,Simplify,簡略化
 #TEXT,Simplify...,簡略化...
 #TEXT,Simulator,シミュレーター
+#TEXT,Since last point,前のポイントから
 #TEXT,Size of the model relative to the simulator's length.,シミュレーターの長さに対するモデルの大きさです。
 #TEXT,Slow the fast ones down,速いものを遅くする
 #TEXT,"Slow to fast in soft grey, teal, amber and red, for long sessions.",長時間の作業向けに、遅い〜速いを薄いグレー、ティール、アンバー、赤で表示します。
 #TEXT,Slower by a tenth.,1 割遅くします。
 #TEXT,Small and quick.,小さく速く。
 #TEXT,Snap,スナップ
+#TEXT,"Snap times onto a beat tick, a hit found in the waveform, when one is close. Ahead of the grid. Hold Alt to place one point freely.",近くにビート目盛り（波形で見つかった打音）があれば、時間をそこにスナップします。グリッドより優先。Alt を押すと自由に置けます。
+#TEXT,Snap times to the grid lines. Hold Alt to place one point off the grid.,時間をグリッド線にスナップします。Alt を押すとグリッド外に置けます。
 #TEXT,Snap to beats,ビートにスナップ
 #TEXT,Snapping,スナップ
 #TEXT,"Snaps points placed or dragged with the mouse onto a beat tick when one is close, ahead of the grid. Needs the waveform and its beat ticks.",マウスで配置・ドラッグしたポイントを、近くにあるビート目盛りにスナップします (グリッドより優先)。波形とビート目盛りが必要です。
@@ -982,7 +1022,10 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,"Snaps points placed or dragged with the mouse onto the grid of the current mode: frames, or the tempo grid's division. Hold Alt to place one point off the grid.",マウスで配置・ドラッグしたポイントを現在のモードのグリッド (フレーム、またはテンポグリッドの分割) にスナップします。Alt を押しながら置くとグリッド外に 1 点置けます。
 #TEXT,"Spacing of the tempo grid's lines, as a note length.",テンポグリッドの線の間隔（音符の長さ）。
 #TEXT,"Spacing of the tempo grid's lines: 1/4 is a line every quarter note, 1/8 every eighth note, and so on. At this tempo, a line every %.0f ms.",テンポグリッドの線の間隔です。1/4 は 4 分音符ごと、1/8 は 8 分音符ごとに線を引きます。このテンポでは %.0f ms ごとに線が引かれます。
+#TEXT,Span,範囲
 #TEXT,Speed,速度
+#TEXT,Speed cap,速度上限
+#TEXT,Start (s),開始 (s)
 #TEXT,Start at the bottom,下から始める
 #TEXT,Start with a low speed limit and narrow travel limits.,低い速度制限と狭い移動範囲の制限から始めてください。
 #TEXT,"Starting points, not a promise about any particular device. Check what yours does and set the numbers to match.",あくまで目安で、特定のデバイスでの動作を保証するものではありません。お使いのデバイスの動きを確認し、数値を合わせてください。
@@ -1026,6 +1069,7 @@ to it or exported are lost. This can't be undone.","ファイルはディスク�
 #TEXT,The part of the device's travel the script is mapped into.,スクリプトを割り当てるデバイスの移動範囲です。
 #TEXT,The playhead is before the first point. Move past it to measure the stroke it is in.,再生ヘッドが最初のポイントより前にあります。ストロークを測定するには、その先へ移動してください。
 #TEXT,"The playhead is between chapters, so the grid keeps the last tempo it had.",再生ヘッドがチャプターの間にあるため、グリッドは直前のテンポを維持します。
+#TEXT,The preview could not be made.,プレビューを作成できませんでした。
 #TEXT,The project's first script is the stroke.,プロジェクトの最初のスクリプトがストロークです。
 #TEXT,The right channel alone. Reads the audio again.,右チャンネルのみ。音声を再読み込みします。
 #TEXT,"The row of mode, grid, snap and simulator choices under the menu bar. Hidden, the Mode panel and the Simulator window show the same choices.",メニューバーの下にある、モード、グリッド、スナップ、シミュレーターの選択欄です。非表示の場合は、モードパネルとシミュレーターウィンドウで同じ選択ができます。
@@ -1037,6 +1081,7 @@ to it or exported are lost. This can't be undone.","ファイルはディスク�
 #TEXT,The whole mix.,ミックス全体。
 #TEXT,"The whole script's heatmap along the bottom, with a mark at the moment shown.",下部にスクリプト全体のヒートマップを表示し、表示中の位置にマークを付けます。
 #TEXT,Theme,テーマ
+#TEXT,There is no grid to snap to. Pick Frame or Tempo.,スナップするグリッドがありません。フレームかテンポを選んでください。
 #TEXT,Thin out the close ones,近すぎるものを間引く
 #TEXT,This action has no binding yet.,この操作にはまだ割り当てがありません。
 #TEXT,This script has no picture to show; the preview has a plain background.,このスクリプトには表示する映像がありません。プレビューは無地の背景になります。
@@ -1052,6 +1097,7 @@ to it or exported are lost. This can't be undone.","ファイルはディスク�
 #TEXT,Top,上
 #TEXT,Top + front,上 + 正面
 #TEXT,Top + side,上 + 横
+#TEXT,Top speed,最高速度
 #TEXT,Tops stay put and bottoms come up.,上側は固定し、下側を上げます。
 #TEXT,Tracks,トラック
 #TEXT,Try it first with nobody attached.,まずは誰も装着していない状態で試してください。
@@ -1077,6 +1123,7 @@ the Mode panel shows the mode and grid choices.","「表示 > ツールバー」
 #TEXT,Waveform height,波形の高さ
 #TEXT,Waveform of,波形の対象
 #TEXT,WebP,WebP
+#TEXT,What,内容
 #TEXT,What the lines between points are coloured by their speed. The heatmap keeps EroScripts' colours whichever is picked.,ポイント間の線を速度に応じて色分けする方法です。ヒートマップはどれを選んでも EroScripts の配色のままです。
 #TEXT,"What the lines on the timeline mark, and what points snap to.",タイムラインの線が示すものと、ポイントのスナップ先。
 #TEXT,"What the simulator draws. Its size, placement and colours are set in the Simulator panel itself, where the result can be seen as it changes.",シミュレーターに描くもの。サイズ・配置・色はシミュレーターパネルで設定し、変化をその場で確認できます。
@@ -1102,7 +1149,13 @@ the Mode panel shows the mode and grid choices.","「表示 > ツールバー」
 #TEXT,You use it at your own risk. This is only shown once.,ご利用は自己責任でお願いします。この表示は一度だけです。
 #TEXT,everyNth: %d,everyNth: %d
 #TEXT,flip,反転
+#TEXT,"following ""%s""",「%s」に従う
+#TEXT,"following ""%s"", set by hand",「%s」に従う（手動設定）
 #TEXT,hold a handle,ハンドルを押さえる
+#TEXT,measure,測定
+#TEXT,"none, timeline only",なし（タイムラインのみ）
+#TEXT,off,オフ
+#TEXT,past the last point,最後のポイント以降
 #TEXT,pitch,ピッチ
 #TEXT,"play, then hold a handle",再生してからハンドルを押さえる
 #TEXT,px,px

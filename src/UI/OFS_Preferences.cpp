@@ -269,7 +269,7 @@ bool OFS_Preferences::ShowPreferenceWindow() noexcept
 				sectionHeader(TR(SCRIPTING), "Stepping through video, and what happens when a project is created.");
 				static constexpr int32_t oneFrame = 1;
 				// With its unit, where a bare 6 did not say six of what.
-				if (ImGui::InputScalar(TR(FAST_FRAME_STEP), ImGuiDataType_S32, &state.fastStepAmount, &oneFrame, &oneFrame, "%d frames")) {
+				if (ImGui::InputScalar(TR(FAST_FRAME_STEP), ImGuiDataType_S32, &state.fastStepAmount, &oneFrame, &oneFrame, TRS("%d frames"))) {
 					save = true;
 					state.fastStepAmount = Util::Clamp<int32_t>(state.fastStepAmount, 2, 30);
 				}
@@ -329,7 +329,7 @@ bool OFS_Preferences::ShowPreferenceWindow() noexcept
 					}
 					ImGui::Dummy(ImVec2(width, height));
 					ImGui::TextDisabled("0");
-					ImGui::SameLine(width - ImGui::CalcTextSize("600 units/s").x);
+					ImGui::SameLine(width - ImGui::CalcTextSize(TRS("600 units/s")).x);
 					ImGui::TextDisabled(TRS("600 units/s"));
 					if (overlayState.SpeedColors == 4) {
 						float* speeds[4] = { &overlayState.CustomSpeed0, &overlayState.CustomSpeed1,
