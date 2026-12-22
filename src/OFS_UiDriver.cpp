@@ -17,6 +17,7 @@
 #include "SDL.h"
 #include "stb_image_write.h"
 
+#include <atomic>
 #include <algorithm>
 #include <cstdio>
 #include <cstring>
@@ -477,6 +478,10 @@ bool OFS_UiDriver::parse(const std::string& script, const std::string& media) no
         else if (command == "quit") {
             push(Op{ OpType::Quit });
         }
+        else if (command == "idlewake") {
+            push(Op{ OpType::IdleWake });
+            frames(4);
+        }
         else if (command == "kill") {
             push(Op{ OpType::Kill });
         }
@@ -555,6 +560,9 @@ void OFS_UiDriver::holdWindowSize() noexcept
         (int)std::round((float)wantWidth / scale), (int)std::round((float)wantHeight / scale));
 }
 
+// When idlewake's key was pressed, by SDL's timer thread. 0 for not.
+static std::atomic<uint64_t> IdleKeyPressedAt{ 0 };
+
 void OFS_UiDriver::BeforeNewFrame() noexcept
 {
     auto app = OpenFunscripter::ptr;
@@ -564,6 +572,9 @@ void OFS_UiDriver::BeforeNewFrame() noexcept
 
     // A scripted run is never idle; idling drops to ten frames a second and
     // makes every wait ten times as long.
+    if (const uint64_t pressed = IdleKeyPressedAt.exchange(0); pressed != 0) {
+        idleWakeMs = (float)((double)(SDL_GetPerformanceCounter() - pressed) * 1000.0 / (double)SDL_GetPerformanceFrequency());
+    }
     app->IdleTimer = SDL_GetTicks();
     app->setIdle(false);
     holdWindowSize();
@@ -896,6 +907,11 @@ void OFS_UiDriver::execute(const Op& op) noexcept
         case OpType::Quit:
             finish();
             break;
+        case OpType::IdleWake:
+            idleTest = true;
+            idleWakeMs = -1.f;
+            IdleKeyPressedAt = 0;
+            break;
         case OpType::Kill:
             // Gone at once, as a crash would leave it: nothing saved on the
             // way out. The log is finished first, so the run still counts.
@@ -928,6 +944,23 @@ bool OFS_UiDriver::conditionMet(const Op& op) noexcept
 
 void OFS_UiDriver::AfterRender() noexcept
 {
+    if (idleTest) {
+        // Idle for the wait after this frame alone, with a key nothing is
+        // bound to pressed a little way into it.
+        idleTest = false;
+        OpenFunscripter::ptr->setIdle(true);
+        SDL_AddTimer(20, [](uint32_t, void*) -> uint32_t {
+            IdleKeyPressedAt = SDL_GetPerformanceCounter();
+            SDL_Event key = {};
+            key.type = SDL_KEYDOWN;
+            key.key.keysym.scancode = SDL_SCANCODE_F20;
+            key.key.keysym.sym = SDLK_F20;
+            SDL_PushEvent(&key);
+            key.type = SDL_KEYUP;
+            SDL_PushEvent(&key);
+            return 0;
+        }, nullptr);
+    }
     if (frameStartCounter != 0) {
         const uint64_t elapsed = SDL_GetPerformanceCounter() - frameStartCounter;
         const float ms = (float)((double)elapsed * 1000.0 / (double)SDL_GetPerformanceFrequency());
@@ -1052,6 +1085,7 @@ std::vector<std::pair<std::string, std::string>> OFS_UiDriver::collectState() no
     add("waveform_shown", flag(app->scriptTimeline.WaveformShown()));
     add("waveform_busy", flag(app->scriptTimeline.WaveformBusy()));
     add("waveform_channel", std::to_string(app->scriptTimeline.WaveformChannelShown()));
+    add("idle_wake_ms", number(idleWakeMs, "%.1f"));
     add("snap_beats", flag(BaseOverlay::State().SnapToBeats));
     add("text_translations", std::to_string(OFS_Translator::ptr->TextTranslationCount()));
     add("inset_views", flag(app->simulator.InsetViewsShown));

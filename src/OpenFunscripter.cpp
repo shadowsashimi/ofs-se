@@ -2080,6 +2080,24 @@ void OpenFunscripter::Step() noexcept
     player->NotifySwap();
 }
 
+// Sleeps between two idle frames, but no longer than until there is input.
+// Idle frames are a tenth of a second apart, and slept through in one go the
+// first key pressed after a pause, like changing track, was that late.
+// Returns whether input ended it early.
+static bool idleWait(int32_t ms) noexcept
+{
+    const uint32_t until = SDL_GetTicks() + (uint32_t)ms;
+    while (!SDL_TICKS_PASSED(SDL_GetTicks(), until)) {
+        SDL_Delay(5);
+        SDL_PumpEvents();
+        // Keys, text and the mouse, then controller buttons. Not a
+        // controller's sticks, which report their jitter all the time.
+        if (SDL_HasEvents(SDL_KEYDOWN, SDL_MOUSEWHEEL)
+            || SDL_HasEvents(SDL_CONTROLLERBUTTONDOWN, SDL_CONTROLLERBUTTONUP)) return true;
+    }
+    return false;
+}
+
 int OpenFunscripter::Run() noexcept
 {
     newFrame();
@@ -2100,9 +2118,13 @@ int OpenFunscripter::Run() noexcept
 
         int32_t sleepMs = ((minFrameTime - (float)(FrameEnd - FrameStart)) / minFrameTime) * (1000.f / frameLimit);
         if (!IdleMode) sleepMs -= 1;
-        if (sleepMs > 0) SDL_Delay(sleepMs);
+        bool woken = false;
+        if (sleepMs > 0) {
+            if (IdleMode) woken = idleWait(sleepMs);
+            else SDL_Delay(sleepMs);
+        }
 
-        if (!prefState.vsync) {
+        if (!prefState.vsync && !woken) {
             FrameEnd = SDL_GetPerformanceCounter();
             while ((FrameEnd - FrameStart) < minFrameTime) {
                 OFS_PAUSE_INTRIN();

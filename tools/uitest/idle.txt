@@ -1,0 +1,17 @@
+# After three seconds with no input the app drops to ten frames a second. A
+# key pressed then is seen at once rather than up to a tenth of a second late.
+#! covers src/OpenFunscripter.cpp:Run src/OpenFunscripter.cpp:idleWait src/OpenFunscripter.cpp:setIdle
+size 1600 900
+wait 20
+open $MEDIA
+wait 120
+pause
+wait 10
+idlewake
+state 01-woken
+waituntil idle_wake_ms >= 0 5
+waituntil idle_wake_ms <= 40 5
+idlewake
+state 02-again
+waituntil idle_wake_ms <= 40 5
+quit

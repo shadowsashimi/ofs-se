@@ -70,6 +70,8 @@
 //   insethandle top|side HANDLE [DX DY]  put the mouse on a pose handle in the top or side view
 //   language NAME            load tools\uitest\lang\NAME as the translation, as Preferences would
 //   savetext                 write the text-to-translate template into the output directory
+//   idlewake                 let the app idle, press a key a moment later, and time how long
+//                            until a frame sees it, as idle_wake_ms
 //   kill                     end at once, as a crash would, without the app's shutdown
 //
 // The script ends with quit whether it says so or not.
@@ -127,6 +129,7 @@ private:
         Language,
         InsetHandle,
         SaveTextTemplate,
+        IdleWake,
     };
 
     struct Op
@@ -153,6 +156,9 @@ private:
     // sleeps outside that span, so this is the work rather than the pace.
     uint64_t frameStartCounter = 0;
     std::vector<float> frameMilliseconds;
+    // From a key being pressed while the app idles to the frame that sees it.
+    bool idleTest = false;
+    float idleWakeMs = -1.f;
 
     float mouseX = -1.f;
     float mouseY = -1.f;
