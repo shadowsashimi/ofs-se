@@ -276,10 +276,7 @@ PASSIVE_GROUP_TIMELINE,Point timeline,Script Zeitlinie
 PASSIVE_GROUP_SIMULATOR,Simulator,Simulator
 MOD_MOVE_OR_ADD_POINT,Click drag/add point in the timeline,Klicke und ziehe/füge Punkt in Zeitlinie ein
 MOD_CLICK_SIM_ADD_PONT,Click simulator to add a point,"Klicke Simulator, um Punkt einzufügen"
-PROJECT_HAS_UNSAVED_EDITS,Project has unsaved edits,Projekt hat nicht gespeicherte Änderungen
 UNSAVED_EDITS_MSG,The current project has unsaved edits.,Das aktuelle Projekt hat nicht gespeicherte Änderungen.
-UNSAVED_CHANGES,Unsaved changes,Nicht gespeicherte Änderungen
-UNSAVED_CHANGES_MSG,Do you want to save and exit?,Möchtest du speichern und beenden?
 FILE_NOT_FOUND,File not found,Datei nicht gefunden
 COULDNT_FIND_FILE,Couldn’t find file,Konnte Datei nicht finden
 OFS_FAILED_TO_IMPORT,OpenFunscripter failed to import.,OpenFunscripter konnte nicht importieren.
@@ -400,7 +397,6 @@ SAVE_TEMPLATE_TOOLTIP,Saves all current values as defaults for later.,Speichere 
 GIT_COMMIT,Commit,Commit
 INTERVAL,Interval,Intervall
 CLOSE_WITHOUT_SAVING,Close without saving?,Schließen ohne zu speichern?
-CLOSE_WITHOUT_SAVING_MSG,The current project has unsaved changes do you want to close it without saving?,Das aktuelle Projekt hat ungespeicherte Änderungen. Willst du es ohne zu speichern schließen?
 CONFIGURATION,Configuration,Konfiguration
 RESET,Reset,Zurücksetzen
 MOVE,Move,Bewege
@@ -513,3 +509,9 @@ SLOWEST,slowest,langsamste
 LANGUAGE,Language,Sprache
 SET_CHAPTER_START,Set chapter start,Kapitelanfang setzen
 SET_CHAPTER_END,Set chapter end,Kapitelende setzen
+#TEXT,"Save your changes to ""%s""?",Änderungen an „%s“ speichern?
+#TEXT,"If you don't save, they will be lost.",Wenn du nicht speicherst, gehen sie verloren.
+#TEXT,Don't save,Nicht speichern
+#TEXT,Save changes?,Änderungen speichern?
+#TEXT,Save,Speichern
+#TEXT,Cancel,Abbrechen

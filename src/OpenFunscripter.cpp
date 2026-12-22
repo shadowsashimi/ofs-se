@@ -1890,24 +1890,76 @@ void OpenFunscripter::exitApp(bool force) noexcept
     bool unsavedChanges = LoadedProject->HasUnsavedEdits();
 
     if (unsavedChanges) {
-        Util::YesNoCancelDialog(TR(UNSAVED_CHANGES), TR(UNSAVED_CHANGES_MSG),
-            [&](Util::YesNoCancel result) {
-                if (result == Util::YesNoCancel::Yes) {
-                    saveProject();
-                    Status |= OFS_Status::OFS_ShouldExit;
-                }
-                else if (result == Util::YesNoCancel::No) {
-                    Status |= OFS_Status::OFS_ShouldExit;
-                }
-                else {
-                    // cancel does nothing
-                    Status &= ~(OFS_Status::OFS_ShouldExit);
-                }
-            });
+        askToSave([this]() { Status |= OFS_Status::OFS_ShouldExit; });
     }
     else {
         Status |= OFS_Status::OFS_ShouldExit;
     }
+}
+
+void OpenFunscripter::askToSave(std::function<void()>&& then) noexcept
+{
+    // Asked again while it is up, as by closing the window during the prompt
+    // for closing the project, the latest is what happens.
+    afterSavePrompt = std::move(then);
+
+    // The other dialogs give way to it. Each opens itself again every frame
+    // while it is wanted, and only one can be up.
+    showSaveLayout = false;
+    ShowMetadataEditor = false;
+    ShowProjectEditor = false;
+    ShowNewScriptDialog = false;
+    preferences->ShowWindow = false;
+    trackToRemove.reset();
+    previewExport.CloseDialog();
+
+    // It is drawn in the window, which can be closed from the taskbar while
+    // it is minimized or behind another.
+    if (!OFS_UiDriver::Enabled()) {
+        if (SDL_GetWindowFlags(window) & SDL_WINDOW_MINIMIZED) SDL_RestoreWindow(window);
+        SDL_RaiseWindow(window);
+    }
+}
+
+void OpenFunscripter::drawSavePrompt() noexcept
+{
+    constexpr const char* PopupId = "Save changes?###SAVE_CHANGES";
+    savePromptShown = false;
+    // These two can't be put aside, so it comes up once they are done.
+    if (blockingTask.currentTask || OFS_DownloadFfmpeg::FfmpegMissing) return;
+    if (afterSavePrompt && !ImGui::IsPopupOpen(PopupId)) ImGui::OpenPopup(PopupId);
+    ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetWorkCenter(), ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
+    if (!ImGui::BeginPopupModal(PopupId, nullptr, ImGuiWindowFlags_AlwaysAutoResize)) return;
+
+    savePromptShown = true;
+    if (afterSavePrompt) {
+        const auto name = Util::PathFromString(LoadedProject->Path()).stem().u8string();
+        ImGui::Text(TRS("Save your changes to \"%s\"?"), name.c_str());
+        ImGui::TextDisabled("%s", TRS("If you don't save, they will be lost."));
+        ImGui::Spacing();
+
+        // Not on the frame it opens, so a key that led here is not an answer.
+        const bool keys = !ImGui::IsWindowAppearing();
+        const auto& role = OFS_Sashimi::Role();
+        ImGui::PushStyleColor(ImGuiCol_Button, role.OnFill);
+        const bool save = ImGui::Button(TRS("Save"))
+            || (keys && (ImGui::IsKeyPressed(ImGuiKey_Enter, false) || ImGui::IsKeyPressed(ImGuiKey_KeypadEnter, false)));
+        ImGui::PopStyleColor();
+        ImGui::SameLine();
+        const bool discard = ImGui::Button(TRS("Don't save"));
+        ImGui::SameLine();
+        const bool cancel = ImGui::Button(TRS("Cancel")) || (keys && ImGui::IsKeyPressed(ImGuiKey_Escape, false));
+
+        if (save || discard) {
+            if (save) saveProject();
+            // Once this frame is over, since it can close the project that
+            // the rest of the frame draws.
+            EV::Enqueue<OFS_DeferEvent>([then = std::move(afterSavePrompt)]() { then(); });
+        }
+        if (save || discard || cancel) afterSavePrompt = nullptr;
+    }
+    if (!afterSavePrompt) ImGui::CloseCurrentPopup();
+    ImGui::EndPopup();
 }
 
 void OpenFunscripter::setIdle(bool idle) noexcept
@@ -2072,6 +2124,7 @@ void OpenFunscripter::Step() noexcept
             }
 
             playerWindow->DrawVideoPlayer(NULL, &ofsState.showVideo);
+            drawSavePrompt();
         }
 
         render();
@@ -2144,6 +2197,7 @@ int OpenFunscripter::Run() noexcept
 
 void OpenFunscripter::Shutdown() noexcept
 {
+    if (uiDriver) uiDriver->OnExit();
     // While the GL context is still there to free its picture.
     previewExport.Cancel();
     SaveState(true);

@@ -275,10 +275,7 @@ PASSIVE_GROUP_TIMELINE,Point timeline,Point timeline
 PASSIVE_GROUP_SIMULATOR,Simulator,Simulator
 MOD_MOVE_OR_ADD_POINT,Click drag/add point in the timeline,Click drag/add point in the timeline
 MOD_CLICK_SIM_ADD_PONT,Click simulator to add a point,Click simulator to add a point
-PROJECT_HAS_UNSAVED_EDITS,Project has unsaved edits,Project has unsaved edits
 UNSAVED_EDITS_MSG,The current project has unsaved edits.,The current project has unsaved edits.
-UNSAVED_CHANGES,Unsaved changes,Unsaved changes
-UNSAVED_CHANGES_MSG,Do you want to save and exit?,Do you want to save and exit?
 FILE_NOT_FOUND,File not found,File not found
 COULDNT_FIND_FILE,Couldn’t find file,Couldn’t find file
 OFS_FAILED_TO_IMPORT,OpenFunscripter failed to import.,OpenFunscripter failed to import.
@@ -401,7 +398,6 @@ SAVE_TEMPLATE_TOOLTIP,Saves all current values as defaults for later.,Saves all 
 GIT_COMMIT,Commit,Commit
 INTERVAL,Interval,Interval
 CLOSE_WITHOUT_SAVING,Close without saving?,Close without saving?
-CLOSE_WITHOUT_SAVING_MSG,Do you want to save the current project?,Do you want to save the current project?
 CONFIGURATION,Configuration,Configuration
 RESET,Reset,Reset
 MOVE,Move,Move

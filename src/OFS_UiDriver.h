@@ -72,6 +72,9 @@
 //   savetext                 write the text-to-translate template into the output directory
 //   idlewake                 let the app idle, press a key a moment later, and time how long
 //                            until a frame sees it, as idle_wake_ms
+//   closewindow              close the window, as its X does
+//   expectexit               the lines after this make the app exit by itself: fail if the
+//                            script gets to its end first
 //   kill                     end at once, as a crash would, without the app's shutdown
 //
 // The script ends with quit whether it says so or not.
@@ -83,6 +86,8 @@ class OFS_UiDriver
 public:
     static std::unique_ptr<OFS_UiDriver> FromEnvironment() noexcept;
     static bool Enabled() noexcept;
+    // When the app is on its way out, whoever asked for it.
+    void OnExit() noexcept;
     // Whether a scripted run puts its window on the screen. Off by default:
     // the window would take focus from whatever the user is doing. Set
     // OFS_UITEST_SHOW=1 to watch a run.
@@ -130,6 +135,8 @@ private:
         InsetHandle,
         SaveTextTemplate,
         IdleWake,
+        CloseWindow,
+        ExpectExit,
     };
 
     struct Op
@@ -158,6 +165,7 @@ private:
     std::vector<float> frameMilliseconds;
     // From a key being pressed while the app idles to the frame that sees it.
     bool idleTest = false;
+    bool exitExpected = false;
     float idleWakeMs = -1.f;
 
     float mouseX = -1.f;

@@ -190,6 +190,12 @@ private:
     std::string saveLayoutName;
     void showLayoutsMenu() noexcept;
     void showSaveLayoutPrompt() noexcept;
+    // Offers to save the project before something that closes it, then goes
+    // on to that unless it is cancelled.
+    void askToSave(std::function<void()>&& then) noexcept;
+    void drawSavePrompt() noexcept;
+    std::function<void()> afterSavePrompt;
+    bool savePromptShown = false;
     void applyPendingLayout(bool frameStarted) noexcept;
     // How long since the settings were last checked for changes to save.
     float stateSaveTimer = 0.f;
@@ -320,21 +326,10 @@ template<typename OnCloseAction>
 inline void OpenFunscripter::closeWithoutSavingDialog(OnCloseAction&& onProjectCloseHandler) noexcept
 {
     if (LoadedProject->HasUnsavedEdits()) {
-        Util::YesNoCancelDialog(TR(PROJECT_HAS_UNSAVED_EDITS),
-            TR(CLOSE_WITHOUT_SAVING_MSG),
-            [this, onProjectCloseHandler = std::move(onProjectCloseHandler)](Util::YesNoCancel result) mutable {
-                if (result == Util::YesNoCancel::Yes) {
-                    LoadedProject->Save(true);
-                    closeProject(true);
-                    onProjectCloseHandler();
-                }
-                else if (result == Util::YesNoCancel::No) {
-                    /* don't save */
-                    closeProject(true);
-                    onProjectCloseHandler();
-                }
-                /* do nothing on cancel */
-            });
+        askToSave([this, onProjectCloseHandler = std::move(onProjectCloseHandler)]() mutable {
+            closeProject(true);
+            onProjectCloseHandler();
+        });
     }
     else {
         // the project has no edits and can be closed

@@ -40,6 +40,7 @@ public:
     ~OFS_PreviewExport() noexcept;
 
     void OpenDialog() noexcept;
+    void CloseDialog() noexcept { dialogOpen = false; }
     // The dialog and the progress window, every frame.
     void Show() noexcept;
     // Draws and hands on the next frames of a render under way. Called once

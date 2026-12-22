@@ -1,0 +1,16 @@
+# Runs in the profile save-prompt.txt left, which saved one point on its way out.
+# The project is beside that run's copy of the video, not this one's.
+size 1600 900
+layout ../../layouts/classic
+wait 20
+open $OUT/../.runmedia/save-prompt/uitest.ofsp
+wait 120
+pause
+expect project_valid 1
+expect actions 1
+expect unsaved 0
+
+note with nothing to save, the app closes without asking
+expectexit
+closewindow
+wait 60

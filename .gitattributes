@@ -1,2 +1,5 @@
 *.dll filter=lfs diff=lfs merge=lfs -text
 *.sh text eol=lf
+# Texts with line breaks are looked up by their English, so these stay as they are.
+data/lang/*.csv text eol=lf
+localization/*.csv text eol=lf

@@ -275,10 +275,7 @@ PASSIVE_GROUP_TIMELINE,Point timeline,ポイントタイムライン
 PASSIVE_GROUP_SIMULATOR,Simulator,シミュレーター
 MOD_MOVE_OR_ADD_POINT,Click drag/add point in the timeline,タイムラインでクリックしてポイントをドラッグ/追加
 MOD_CLICK_SIM_ADD_PONT,Click simulator to add a point,シミュレーターをクリックしてポイントを追加
-PROJECT_HAS_UNSAVED_EDITS,Project has unsaved edits,プロジェクトに未保存の編集があります
 UNSAVED_EDITS_MSG,The current project has unsaved edits.,現在のプロジェクトに未保存の編集があります。
-UNSAVED_CHANGES,Unsaved changes,未保存の変更
-UNSAVED_CHANGES_MSG,Do you want to save and exit?,保存して終了しますか?
 FILE_NOT_FOUND,File not found,ファイルが見つかりません
 COULDNT_FIND_FILE,Couldn’t find file,ファイルが見つかりませんでした
 OFS_FAILED_TO_IMPORT,OpenFunscripter failed to import.,OpenFunscripter のインポートに失敗しました。
@@ -401,7 +398,6 @@ SAVE_TEMPLATE_TOOLTIP,Saves all current values as defaults for later.,現在の�
 GIT_COMMIT,Commit,確定
 INTERVAL,Interval,区間
 CLOSE_WITHOUT_SAVING,Close without saving?,保存せずに閉じますか?
-CLOSE_WITHOUT_SAVING_MSG,Do you want to save the current project?,現在のプロジェクトを保存しますか?
 CONFIGURATION,Configuration,構成
 RESET,Reset,リセット
 MOVE,Move,移動
@@ -1172,3 +1168,7 @@ the Mode panel shows the mode and grid choices.","「表示 > ツールバー」
 #TEXT,twist,ツイスト
 #TEXT,u at left edge:  %.6f,左端の u:  %.6f
 #TEXT,u at right edge: %.6f,右端の u: %.6f
+#TEXT,"Save your changes to ""%s""?",「%s」への変更を保存しますか?
+#TEXT,"If you don't save, they will be lost.",保存しない場合、変更は失われます。
+#TEXT,Don't save,保存しない
+#TEXT,Save changes?,変更を保存しますか?

@@ -482,6 +482,13 @@ bool OFS_UiDriver::parse(const std::string& script, const std::string& media) no
             push(Op{ OpType::IdleWake });
             frames(4);
         }
+        else if (command == "closewindow") {
+            push(Op{ OpType::CloseWindow });
+            frames(3);
+        }
+        else if (command == "expectexit") {
+            push(Op{ OpType::ExpectExit });
+        }
         else if (command == "kill") {
             push(Op{ OpType::Kill });
         }
@@ -907,6 +914,15 @@ void OFS_UiDriver::execute(const Op& op) noexcept
         case OpType::Quit:
             finish();
             break;
+        case OpType::CloseWindow: {
+            SDL_Event close = {};
+            close.type = SDL_QUIT;
+            SDL_PushEvent(&close);
+            break;
+        }
+        case OpType::ExpectExit:
+            exitExpected = true;
+            break;
         case OpType::IdleWake:
             idleTest = true;
             idleWakeMs = -1.f;
@@ -940,6 +956,16 @@ bool OFS_UiDriver::conditionMet(const Op& op) noexcept
         return false;
     }
     return false;
+}
+
+void OFS_UiDriver::OnExit() noexcept
+{
+    if (finished) return;
+    finished = true;
+    if (exitExpected) passed += 1;
+    else failed += 1;
+    log(exitExpected ? "PASS the app exited" : "FAIL the app exited before the script ended");
+    log("done: " + std::to_string(passed) + " passed, " + std::to_string(failed) + " failed");
 }
 
 void OFS_UiDriver::AfterRender() noexcept
@@ -1010,6 +1036,8 @@ std::vector<std::pair<std::string, std::string>> OFS_UiDriver::collectState() no
     const auto& ofsState = OpenFunscripterState::State(app->stateHandle);
     add("project_valid", flag(app->LoadedProject->IsValid()));
     add("scripts", std::to_string(app->LoadedFunscripts().size()));
+    add("unsaved", flag(app->LoadedProject->HasUnsavedEdits()));
+    add("save_prompt", flag(app->savePromptShown));
     // The axis each script drives, in order, as the simulator and the device
     // link read it from the file names.
     {
@@ -1390,6 +1418,10 @@ void OFS_UiDriver::finish() noexcept
 {
     if (finished) return;
     finished = true;
+    if (exitExpected) {
+        failed += 1;
+        log("FAIL the app is still running");
+    }
     log("done: " + std::to_string(passed) + " passed, " + std::to_string(failed) + " failed");
     SDL_SetModState(KMOD_NONE);
     // Forced, so an unsaved test project cannot stop the run on a prompt.

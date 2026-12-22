@@ -275,10 +275,7 @@ PASSIVE_GROUP_TIMELINE,Point timeline,点时间轴
 PASSIVE_GROUP_SIMULATOR,Simulator,模拟器
 MOD_MOVE_OR_ADD_POINT,Click drag/add point in the timeline,在时间轴中点击拖动/添加点
 MOD_CLICK_SIM_ADD_PONT,Click simulator to add a point,点击模拟器添加点
-PROJECT_HAS_UNSAVED_EDITS,Project has unsaved edits,项目有未保存的编辑
 UNSAVED_EDITS_MSG,The current project has unsaved edits.,当前项目有未保存的编辑。
-UNSAVED_CHANGES,Unsaved changes,未保存的更改
-UNSAVED_CHANGES_MSG,Do you want to save and exit?,是否保存并退出？
 FILE_NOT_FOUND,File not found,未找到文件
 COULDNT_FIND_FILE,Couldn’t find file,找不到文件
 OFS_FAILED_TO_IMPORT,OpenFunscripter failed to import.,OpenFunscripter 导入失败。
@@ -401,7 +398,6 @@ SAVE_TEMPLATE_TOOLTIP,Saves all current values as defaults for later.,将当前�
 GIT_COMMIT,Commit,提交
 INTERVAL,Interval,区间
 CLOSE_WITHOUT_SAVING,Close without saving?,不保存就关闭？
-CLOSE_WITHOUT_SAVING_MSG,Do you want to save the current project?,是否保存当前项目？
 CONFIGURATION,Configuration,配置
 RESET,Reset,重置
 MOVE,Move,移动
@@ -1172,3 +1168,7 @@ the Mode panel shows the mode and grid choices.","视图 > 工具栏 可恢复�
 #TEXT,twist,扭转
 #TEXT,u at left edge:  %.6f,u at left edge:  %.6f
 #TEXT,u at right edge: %.6f,u at right edge: %.6f
+#TEXT,"Save your changes to ""%s""?",是否保存对“%s”的更改？
+#TEXT,"If you don't save, they will be lost.",如果不保存，更改将会丢失。
+#TEXT,Don't save,不保存
+#TEXT,Save changes?,保存更改？

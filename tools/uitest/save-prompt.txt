@@ -1,0 +1,87 @@
+# Closing a project or the app with unsaved changes asks whether to save them.
+# In the layout classic: File at 30,14, Close project at 68,94, and in the
+# prompt Don't save at 753,504 and Cancel at 843,504.
+#! covers src/OpenFunscripter.cpp:askToSave src/OpenFunscripter.cpp:drawSavePrompt src/OpenFunscripter.cpp:exitApp src/OpenFunscripter.h:closeWithoutSavingDialog
+#! then save-prompt-kept
+size 1600 900
+layout classic
+wait 20
+open $MEDIA
+wait 120
+pause
+seek 5
+wait 10
+hold shift
+lanemove 4.5 80
+tap
+let shift
+wait 5
+expect actions 1
+expect unsaved 1
+
+note closing the window asks, and Escape goes back to editing
+closewindow
+wait 10
+expect save_prompt 1
+shot 01-prompt
+key escape
+wait 10
+expect save_prompt 0
+expect project_valid 1
+expect unsaved 1
+
+note cancelling Close project keeps it open
+click 30 14
+wait 10
+click 68 94
+wait 10
+expect save_prompt 1
+click 843 504
+wait 10
+expect save_prompt 0
+expect project_valid 1
+expect unsaved 1
+
+note Don't save closes it, and the point is gone when it is opened again
+click 30 14
+wait 10
+click 68 94
+wait 10
+expect save_prompt 1
+click 753 504
+wait 20
+expect save_prompt 0
+expect project_valid 0
+shot 02-closed
+open $MEDIA
+wait 120
+pause
+expect project_valid 1
+expect actions 0
+
+note with nothing to save, closing does not ask
+click 30 14
+wait 10
+click 68 94
+wait 20
+expect save_prompt 0
+expect project_valid 0
+open $MEDIA
+wait 120
+pause
+
+note Enter saves, and then the app closes
+seek 5
+wait 10
+hold shift
+lanemove 4.5 80
+tap
+let shift
+wait 5
+expect unsaved 1
+closewindow
+wait 10
+expect save_prompt 1
+expectexit
+key enter
+wait 60
