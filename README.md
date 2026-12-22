@@ -104,7 +104,7 @@ MIT licensed. Its licence is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 - A 3D model of a stroker, moved by every loaded axis at once: stroke,
   surge, sway, twist, roll and pitch, matching how a TCode machine moves.
 - Cutaway view, turnable camera, fit to the video, and a toggle back to the
-  2D bars.
+  2D bars, which can be dragged longer or wider when unlocked.
 - One simulator setup for every project, kept with your settings, instead of
   a separate one saved in each project.
 - **Top and side views** - *Views* swaps the single view for two, from above

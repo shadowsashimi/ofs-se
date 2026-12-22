@@ -1140,6 +1140,7 @@ std::vector<std::pair<std::string, std::string>> OFS_UiDriver::collectState() no
         add("sim_locked", flag(sim.LockedPosition));
         add("sim_drawn", flag(app->simulator.LastDrawnFrame >= ImGui::GetFrameCount() - 1));
         add("sim_fit", flag(sim.FitToPlayer));
+        add("sim_width", number(sim.Width, "%.0f"));
         add("sim_p1", number(sim.P1.x, "%.0f") + "," + number(sim.P1.y, "%.0f"));
         add("sim_p2", number(sim.P2.x, "%.0f") + "," + number(sim.P2.y, "%.0f"));
         const auto& fmin = app->simulator.FrameMin;

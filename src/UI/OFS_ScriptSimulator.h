@@ -22,9 +22,12 @@ private:
 	enum class SimHandle : int32_t
 	{
 		None, Move, End1, End2,
+		// The long sides of the 2D bar, which set its width.
+		Side1, Side2,
 		Top, Bottom, Left, Right, TopLeft, TopRight, BottomLeft, BottomRight
 	};
 	SimHandle activeHandle = SimHandle::None;
+	float dragStartWidth = 0.f;
 	ImVec2 dragStartFrameMin;
 	ImVec2 dragStartFrameMax;
 	// Turning the camera by holding Alt and dragging over the 3D model.

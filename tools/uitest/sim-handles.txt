@@ -76,4 +76,35 @@ wait 20
 move 675 158
 wait 5
 shot 07-2d-hover-end
+
+note the bar's right side makes it wider, the left side staying where it is
+expect sim_width 120
+move 735 348
+wait 5
+shot 08-2d-hover-side
+drag 735 348 785 348 10
+wait 10
+state 09-2d-wider
+shot 09-2d-wider
+expect sim_width 170
+expect sim_p1 700,150
+expect sim_p2 700,547
+
+note and the left side dragged in makes it narrower, down to a least width
+drag 615 348 725 348 10
+wait 10
+state 10-2d-narrower
+shot 10-2d-narrower
+expect sim_width 60
+expect sim_p1 755,150
+drag 725 348 900 348 10
+wait 10
+expect sim_width 20
+
+note its middle still moves it, thin as it is
+drag 775 348 675 348 10
+wait 10
+state 11-2d-moved
+expect sim_width 20
+expect sim_p1 675,150
 quit

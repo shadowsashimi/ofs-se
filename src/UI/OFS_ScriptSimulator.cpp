@@ -6617,14 +6617,17 @@ void ScriptSimulator::ShowSimulator(bool* open, std::shared_ptr<Funscript>& acti
 
         // How close counts as on an edge or an end, in pixels.
         const float grip = Util::Max(8.f, ImGui::GetFontSize() * 0.6f);
+        // As thin as the 2D bar can be dragged.
+        constexpr float MinBarWidth = 20.f;
         const ImVec2 barAxis = Normalize(barP1 - barP2);
         const ImVec2 barAcross(-barAxis.y, barAxis.x);
 
         // What is under the mouse. The whole of what is drawn is a handle:
         // grabbing the model or the bar anywhere moves it, and its edges, or
-        // in 2D its ends, resize it. They used to be three invisible circles,
-        // at the bar's ends and its middle, which in 3D were wherever the bar
-        // would have been rather than anywhere on the model.
+        // in 2D its ends and sides, resize it. They used to be three
+        // invisible circles, at the bar's ends and its middle, which in 3D
+        // were wherever the bar would have been rather than anywhere on the
+        // model.
         SimHandle hovered = SimHandle::None;
         if (canGrab) {
             if (state.ShowMultiAxis) {
@@ -6651,12 +6654,18 @@ void ScriptSimulator::ShowSimulator(bool* open, std::shared_ptr<Funscript>& acti
                 const ImVec2 fromP2 = mouse - barP2;
                 const float along = (fromP2.x * barAxis.x) + (fromP2.y * barAxis.y);
                 const float side = (fromP2.x * barAcross.x) + (fromP2.y * barAcross.y);
-                if (std::abs(side) <= (state.Width / 2.f) + (grip * 0.5f)
+                if (std::abs(side) <= (state.Width / 2.f) + grip
                     && along >= -grip && along <= distance + grip) {
                     // A fifth of the bar at each end, within reason, resizes.
                     const float endZone = Util::Clamp(distance * 0.2f, grip, grip * 4.f);
                     if (along <= endZone) hovered = SimHandle::End2;
                     else if (along >= distance - endZone) hovered = SimHandle::End1;
+                    // Between them the sides make it wider or narrower. Only
+                    // a thin bar's outer fifths, so its middle can still be
+                    // taken to move it.
+                    else if (std::abs(side) >= (state.Width / 2.f) - Util::Min(grip * 0.5f, state.Width * 0.2f)) {
+                        hovered = side < 0.f ? SimHandle::Side1 : SimHandle::Side2;
+                    }
                     else hovered = SimHandle::Move;
                 }
             }
@@ -6668,6 +6677,8 @@ void ScriptSimulator::ShowSimulator(bool* open, std::shared_ptr<Funscript>& acti
                 case SimHandle::Move: return ImGuiMouseCursor_ResizeAll;
                 case SimHandle::End1:
                 case SimHandle::End2: return barUpright ? ImGuiMouseCursor_ResizeNS : ImGuiMouseCursor_ResizeEW;
+                case SimHandle::Side1:
+                case SimHandle::Side2: return barUpright ? ImGuiMouseCursor_ResizeEW : ImGuiMouseCursor_ResizeNS;
                 case SimHandle::Top:
                 case SimHandle::Bottom: return ImGuiMouseCursor_ResizeNS;
                 case SimHandle::Left:
@@ -6690,6 +6701,7 @@ void ScriptSimulator::ShowSimulator(bool* open, std::shared_ptr<Funscript>& acti
                 state.FitToPlayer = false;
                 startDragP1 = state.P1;
                 startDragP2 = state.P2;
+                dragStartWidth = state.Width;
                 dragStartFrameMin = FrameMin;
                 dragStartFrameMax = FrameMax;
             }
@@ -6712,6 +6724,18 @@ void ScriptSimulator::ShowSimulator(bool* open, std::shared_ptr<Funscript>& acti
                 case SimHandle::End2:
                     state.P2 = startDragP2 + delta;
                     break;
+                case SimHandle::Side1:
+                case SimHandle::Side2: {
+                    // The side held follows the mouse and the other stays
+                    // where it is, so the middle moves by half as much.
+                    const float outward = activeHandle == SimHandle::Side2 ? 1.f : -1.f;
+                    const float dragged = ((delta.x * barAcross.x) + (delta.y * barAcross.y)) * outward;
+                    state.Width = Util::Clamp(dragStartWidth + dragged, MinBarWidth, 1000.f);
+                    const ImVec2 shift = barAcross * (outward * (state.Width - dragStartWidth) * 0.5f);
+                    state.P1 = startDragP1 + shift;
+                    state.P2 = startDragP2 + shift;
+                    break;
+                }
                 default: {
                     // An edge or a corner of the 3D frame. The model keeps its
                     // proportions, so it is scaled evenly, about the side or
@@ -6790,6 +6814,13 @@ void ScriptSimulator::ShowSimulator(bool* open, std::shared_ptr<Funscript>& acti
                     shown == SimHandle::End1 ? gripHot : gripColour, 5.f);
                 frontDraw->AddLine(barP2 - gripAcross, barP2 + gripAcross,
                     shown == SimHandle::End2 ? gripHot : gripColour, 5.f);
+                const ImVec2 middle = (barP1 + barP2) * 0.5f;
+                const ImVec2 sideGrip = barAxis * Util::Min(distance * 0.08f, grip * 2.f);
+                const ImVec2 sideAt = barAcross * (state.Width / 2.f);
+                frontDraw->AddLine(middle - sideAt - sideGrip, middle - sideAt + sideGrip,
+                    shown == SimHandle::Side1 ? gripHot : gripColour, 4.f);
+                frontDraw->AddLine(middle + sideAt - sideGrip, middle + sideAt + sideGrip,
+                    shown == SimHandle::Side2 ? gripHot : gripColour, 4.f);
             }
         }
     }
