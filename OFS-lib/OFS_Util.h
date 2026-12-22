@@ -424,6 +424,8 @@ public:
 
     static std::string Resource(const std::string& path) noexcept;
 
+    static int32_t ProcessId() noexcept;
+
     static std::string Prefpath(const std::string& path = std::string()) noexcept
     {
         // OFS_PREF_PATH points everything OFS saves somewhere else: state,

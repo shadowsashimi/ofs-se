@@ -50,6 +50,7 @@ std::unique_ptr<LuaFunscript> OFS_ScriptAPI::Script(lua_Integer idx) noexcept
 std::unique_ptr<LuaFunscript> OFS_ScriptAPI::Clipboard() noexcept
 {
     auto app = OpenFunscripter::ptr;
+    app->SyncPointClipboard();
     auto clipboard = app->FunscriptClipboard();
     return std::make_unique<LuaFunscript>(clipboard);
 }

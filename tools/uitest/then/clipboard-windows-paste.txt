@@ -1,0 +1,39 @@
+# Runs in the profile clipboard-windows.txt left, whose clipboard has points
+# from stroke and roll on it: a new window with nothing copied in it.
+size 1600 900
+layout ../../layouts/classic
+wait 20
+open $MEDIA
+wait 120
+pause
+seek 20
+wait 10
+expect copied 0
+expect can_paste 1
+expect script_axes stroke
+
+note with neither lane there but one, only the points for it are pasted
+key ctrl+v
+wait 10
+state 01-one-track
+shot 01-one-track
+expect positions 20,82,20
+key ctrl+z
+wait 10
+expect actions 0
+
+note with a roll track too, each part goes into its own
+seek 20
+click 30 694
+wait 10
+click 41 555
+wait 20
+expect script_axes stroke,twist,roll,pitch
+key ctrl+v
+wait 10
+state 02-each-track
+shot 02-each-track
+expect positions:uitest 20,82,20
+expect positions:uitest.roll 11,91
+expect positions:uitest.twist
+quit

@@ -1086,6 +1086,7 @@ std::vector<std::pair<std::string, std::string>> OFS_UiDriver::collectState() no
     add("waveform_busy", flag(app->scriptTimeline.WaveformBusy()));
     add("waveform_channel", std::to_string(app->scriptTimeline.WaveformChannelShown()));
     add("idle_wake_ms", number(idleWakeMs, "%.1f"));
+    add("can_paste", flag(app->CanPastePoints()));
     add("snap_beats", flag(BaseOverlay::State().SnapToBeats));
     add("text_translations", std::to_string(OFS_Translator::ptr->TextTranslationCount()));
     add("inset_views", flag(app->simulator.InsetViewsShown));

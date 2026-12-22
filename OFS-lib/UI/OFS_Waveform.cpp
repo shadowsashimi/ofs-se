@@ -140,13 +140,13 @@ bool OFS_Waveform::GenerateAndLoadFlac(const std::string& ffmpegPath, const std:
 		generating = false;
 		return false;
 	}
-	if (!LoadFlac(output)) {
-		generating = false;
-		return false;
+	const bool loaded = LoadFlac(output);
+	{
+		std::error_code ec;
+		std::filesystem::remove(Util::PathFromString(output), ec);
 	}
-
 	generating = false;
-	return true;
+	return loaded;
 }
 
 void OFS_WaveformLOD::Init() noexcept

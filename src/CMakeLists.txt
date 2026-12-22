@@ -8,6 +8,7 @@ set(OPEN_FUNSCRIPTER_SOURCES
   
   "OFS_UndoSystem.cpp"
   "OFS_UiDriver.cpp"
+  "OFS_PointClipboard.cpp"
 
   "UI/OFS_Preferences.cpp"
   "UI/OFS_ScriptSimulator.cpp"

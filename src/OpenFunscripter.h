@@ -286,6 +286,14 @@ public:
     void AddMachineTracks(int32_t machine) noexcept;
 
     inline const FunscriptArray& FunscriptClipboard() const { return CopiedSelection; }
+    // Takes over points copied in another window of the app, if the system
+    // clipboard has any newer than what was copied here.
+    void SyncPointClipboard() noexcept;
+    // For the Paste menu entries, so it leaves what was copied here alone.
+    bool CanPastePoints() const noexcept;
+    // This window's copied points as they were put on the system clipboard,
+    // to tell them from another window's.
+    std::string CopiedText;
     // What was copied from each targeted script, so a segment lifted from
     // several lanes at once goes back down into the same lanes with one
     // paste. CopiedSelection stays the active script's part of it for the
@@ -293,6 +301,8 @@ public:
     struct CopiedTrack
     {
         std::weak_ptr<Funscript> script;
+        // Finds the matching track when the one it came from is not here.
+        std::string axis;
         FunscriptArray actions;
     };
     std::vector<CopiedTrack> CopiedTracks;

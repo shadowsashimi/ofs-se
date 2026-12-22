@@ -1,6 +1,7 @@
 #include "OpenFunscripter.h"
 #include "OFS_GitVersion.h"
 #include "OFS_CrashHandler.h"
+#include "OFS_PointClipboard.h"
 #include "OFS_Util.h"
 #include "OFS_Profiling.h"
 #include "OFS_ImGui.h"
@@ -121,7 +122,9 @@ static void SaveState(bool force) noexcept
     auto stateBin = Util::SerializeCBOR(stateJson);
     if (!force && stateBin == LastSavedState) return;
     auto statePath = Util::Prefpath("state.ofs");
-    auto tempPath = statePath + ".tmp";
+    // Its own name in each running copy of the app, so two saving at once
+    // cannot write into the same file.
+    std::string tempPath = Util::Format("%s.%d.tmp", statePath.c_str(), Util::ProcessId());
     Util::WriteFile(tempPath.c_str(), stateBin.data(), stateBin.size());
     std::error_code ec;
     std::filesystem::rename(Util::PathFromString(tempPath), Util::PathFromString(statePath), ec);
@@ -327,7 +330,7 @@ bool OpenFunscripter::Init(int argc, char* argv[])
 
         if (ImGui::MenuItem(TR(CUT), keys->GetBindingString("cut"), false, hasSelection)) cutSelection();
         if (ImGui::MenuItem(TR(COPY), keys->GetBindingString("copy"), false, hasSelection)) copySelection();
-        if (ImGui::MenuItem(TR(PASTE), keys->GetBindingString("paste"), false, !CopiedSelection.empty())) pasteSelection();
+        if (ImGui::MenuItem(TR(PASTE), keys->GetBindingString("paste"), false, CanPastePoints())) pasteSelection();
         if (ImGui::MenuItem(TR(DELETE), keys->GetBindingString("remove_action"), false, hasSelection)) removeAction();
         ImGui::Separator();
 
@@ -2658,8 +2661,41 @@ void OpenFunscripter::copySelection() noexcept
         if (!script->HasSelection()) continue;
         CopiedTrack track;
         track.script = script;
+        track.axis = script->AxisName();
         for (auto action : script->Selection()) track.actions.emplace(action);
         CopiedTracks.push_back(std::move(track));
+    }
+
+    // On the system clipboard as well, for other windows of the app.
+    OFS_PointClipboard::Points points;
+    for (auto& track : CopiedTracks) {
+        if (track.script.lock() == lead) points.lead = (int32_t)points.tracks.size();
+        points.tracks.push_back({ track.axis, track.actions });
+    }
+    CopiedText = OFS_PointClipboard::ToText(points);
+    OFS_PointClipboard::Write(CopiedText);
+}
+
+bool OpenFunscripter::CanPastePoints() const noexcept
+{
+    return !CopiedSelection.empty() || !OFS_PointClipboard::Read().empty();
+}
+
+void OpenFunscripter::SyncPointClipboard() noexcept
+{
+    OFS_PROFILE(__FUNCTION__);
+    // Anything that isn't points leaves the last copied points as they were,
+    // so copying a word somewhere else doesn't lose them.
+    auto text = OFS_PointClipboard::Read();
+    if (text.empty() || text == CopiedText) return;
+    OFS_PointClipboard::Points points;
+    if (!OFS_PointClipboard::FromText(text, points)) return;
+
+    CopiedText = std::move(text);
+    CopiedSelection = points.tracks[points.lead].actions;
+    CopiedTracks.clear();
+    for (auto& track : points.tracks) {
+        CopiedTracks.push_back({ {}, std::move(track.axis), std::move(track.actions) });
     }
 }
 
@@ -3165,9 +3201,10 @@ void OpenFunscripter::ShowTracksWindow(bool* open) noexcept
     ImGui::End();
 }
 
-// The scripts a paste goes into, and which part goes where. Parts copied from
-// a lane that has since been removed are dropped. A clipboard from before the
-// lanes were tracked, or with only one lane in it, pastes into the first
+// The scripts a paste goes into, and which part goes where. Parts whose lane
+// is not here, because they were copied in another window or project, go into
+// the lane for the same axis, and are dropped when there is none. With only
+// one lane on the clipboard, or none that match, a paste goes into the first
 // edited lane: the current one, when it is being edited.
 struct PasteTarget
 {
@@ -3178,12 +3215,24 @@ struct PasteTarget
 static std::vector<PasteTarget> pasteTargetsFor(OpenFunscripter* app) noexcept
 {
     std::vector<PasteTarget> targets;
+    app->SyncPointClipboard();
+    auto taken = [&](const std::shared_ptr<Funscript>& script) noexcept {
+        return std::any_of(targets.begin(), targets.end(), [&](auto& target) { return target.script == script; });
+    };
     for (auto& track : app->CopiedTracks) {
         auto script = track.script.lock();
-        if (!script || track.actions.empty()) continue;
-        targets.push_back({ script, &track.actions });
+        if (script && !track.actions.empty()) targets.push_back({ script, &track.actions });
     }
-    if (targets.size() <= 1) {
+    for (auto& track : app->CopiedTracks) {
+        if (track.script.lock() || track.actions.empty()) continue;
+        for (auto& script : app->LoadedFunscripts()) {
+            if (script->AxisName() == track.axis && !taken(script)) {
+                targets.push_back({ script, &track.actions });
+                break;
+            }
+        }
+    }
+    if (targets.empty() || app->CopiedTracks.size() <= 1) {
         targets.clear();
         if (!app->FunscriptClipboard().empty()) {
             targets.push_back({ app->TargetedFunscripts().front(), &app->FunscriptClipboard() });
@@ -3623,7 +3672,7 @@ void OpenFunscripter::ShowMainMenuBar() noexcept
             if (ImGui::MenuItem(TR(COPY), BINDING_STRING("copy"), false, targetsHaveSelection())) {
                 copySelection();
             }
-            if (ImGui::MenuItem(TR(PASTE), BINDING_STRING("paste"), false, CopiedSelection.size() > 0)) {
+            if (ImGui::MenuItem(TR(PASTE), BINDING_STRING("paste"), false, CanPastePoints())) {
                 pasteSelection();
             }
             ImGui::EndMenu();

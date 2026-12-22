@@ -156,7 +156,9 @@ int ScriptTimeline::generateWaveformThread(void* userData) noexcept
 		return 0;
 	}
 
-	outputPath = (Util::PathFromString(outputPath) / "audio.flac").u8string();
+	// Named for this process, so two copies of the app reading audio at once
+	// do not read each other's.
+	outputPath = (Util::PathFromString(outputPath) / ("audio-" + std::to_string(Util::ProcessId()) + ".flac")).u8string();
 	ctx.Wave.data.GenerateAndLoadFlac(ffmpegPath.u8string(), ctx.videoPath, outputPath, ctx.BassWaveform, ctx.WaveformChannel);
 	EV::Enqueue<WaveformProcessingFinishedEvent>();
 	return 0;

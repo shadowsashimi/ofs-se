@@ -63,6 +63,8 @@ MIT licensed. Its licence is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
   Check other tracks and they're edited along with it, even after you switch
   away: new points, Select All, the move keys, dragging points, delete and
   the clipboard act on all of them, and the tracks stay in step.
+- **Copy between windows** - open OFS-SE twice and copy points from one into
+  the other. With several tracks copied, each goes into the matching one.
 - **Selections** - drag a selection as one piece; extend, simplify and
   invert keep it selected; invert works on one or two points as well.
 - **Right click menu** on the timeline with the edits that apply to the

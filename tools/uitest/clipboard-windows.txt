@@ -1,0 +1,58 @@
+# Points copied in one window of the app and pasted in another. A run has one
+# window, so this one copies from two tracks and then
+# then/clipboard-windows-paste.txt, a second start of the app, pastes them.
+# The clipboard of a scripted run is a file in its profile, so the user's own
+# is left alone. Add > OSR2 with twist is at 30 694, then 41 555.
+#! covers src/OFS_PointClipboard.* src/OpenFunscripter.cpp:copySelection src/OpenFunscripter.cpp:SyncPointClipboard src/OpenFunscripter.cpp:pasteSelection
+#! then clipboard-windows-paste
+size 1600 900
+layout classic
+wait 20
+open $MEDIA
+wait 120
+pause
+seek 5
+wait 10
+expect can_paste 0
+click 30 694
+wait 10
+click 41 555
+wait 20
+expect script_axes stroke,twist,roll,pitch
+
+note three points in stroke
+hold shift
+lanemove 4.0 20
+tap
+lanemove 4.5 80
+tap
+lanemove 5.0 20
+tap
+let shift
+wait 5
+expect positions 20,82,20
+
+note and two in roll, edited along with it so one copy takes both
+lanehead 2 name
+tap
+wait 10
+expect active_index 2
+hold shift
+lanemove 4.0 10
+tap
+lanemove 5.0 90
+tap
+let shift
+wait 5
+expect positions 11,91
+lanehead 0 check
+tap
+wait 10
+key ctrl+a
+wait 3
+key ctrl+c
+wait 5
+state 01-copied
+shot 01-copied
+expect can_paste 1
+quit

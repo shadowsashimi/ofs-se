@@ -13,6 +13,8 @@
 #define WIN32_LEAN_AND_MEAN
 #include <Windows.h>
 #include <shellapi.h>
+#else
+#include <unistd.h>
 #endif
 
 #define STB_IMAGE_WRITE_IMPLEMENTATION
@@ -37,6 +39,15 @@
 #include "rnd.h"
 
 char Util::FormatBuffer[4096];
+
+int32_t Util::ProcessId() noexcept
+{
+#if defined(WIN32)
+    return (int32_t)GetCurrentProcessId();
+#else
+    return (int32_t)getpid();
+#endif
+}
 
 static void SanitizeString(std::string& str) noexcept
 {
