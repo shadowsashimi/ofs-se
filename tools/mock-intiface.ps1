@@ -56,15 +56,20 @@ try {
     Write-Log 'connected'
     $buffer = [byte[]]::new(8192)
     $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
+    # Kept while it is waited on: starting a second receive over one still
+    # under way throws, which closed the connection whenever the app had
+    # nothing to say for two seconds.
+    $receive = $null
 
     while ($socket.State -eq 'Open' -and (Get-Date) -lt $deadline) {
         $segment = [ArraySegment[byte]]::new($buffer)
         # The app closing mid-receive is the normal way this ends, and throws
         # here rather than returning a close message.
         try {
-            $receive = $socket.ReceiveAsync($segment, [Threading.CancellationToken]::None)
+            if ($null -eq $receive) { $receive = $socket.ReceiveAsync($segment, [Threading.CancellationToken]::None) }
             if (-not $receive.Wait(2000)) { continue }
             $result = $receive.Result
+            $receive = $null
         }
         catch { break }
         if ($result.MessageType -eq 'Close') { break }
