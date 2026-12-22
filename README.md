@@ -198,4 +198,6 @@ The app is written to `bin/Release/OFS-SE.exe`.
 `CMAKE_POLICY_VERSION_MINIMUM` is required because SDL2, glm, bitsery and json
 declare a `cmake_minimum_required` below 3.5, which CMake 4 rejects outright.
 
-Linux needs `build-essential libmpv-dev libglvnd-dev`.
+On Linux, `./build_linux.sh` builds it into `bin/OFS-SE`; the packages it needs
+are listed at the top of the script. It is checked on Ubuntu 24.04, but there
+is no ready-made Linux download.

@@ -23,6 +23,7 @@
 #ifndef BITSERY_DETAILS_ADAPTER_COMMON_H
 #define BITSERY_DETAILS_ADAPTER_COMMON_H
 
+#include <cstdint>
 #include <algorithm>
 #include <utility>
 #include <cassert>

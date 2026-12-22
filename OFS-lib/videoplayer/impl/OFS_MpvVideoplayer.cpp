@@ -212,6 +212,15 @@ bool OFS_Videoplayer::Init(bool hwAccel) noexcept
         LOGF_WARN("Failed to set mpv: config-dir=%s", confPath.c_str());
     }
 
+#if !defined(WIN32)
+    // Draw into the app rather than a window of mpv's own, which is what it
+    // picks on Linux unless it is told, or has it in an mpv.conf.
+    error = mpv_set_option_string(CTX->mpv, "vo", "libmpv");
+    if(error != 0) {
+        LOG_WARN("Failed to set mpv: vo=libmpv");
+    }
+#endif
+
     if(mpv_initialize(CTX->mpv) != 0) {
         return false;
     }
