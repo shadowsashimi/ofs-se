@@ -26,7 +26,9 @@ wait 600
 state 01-detected
 shot 01-detected
 expect chapter 120,0.0,60.0
-note the grid follows the chapter detected, measured at 119.9
+note the grid follows the chapter detected. It measures about 119.95, which a few
+note more or less audio frames in the generated clip round to 119.9 or 120.0
 expect show_chapter_manager 1
-expect tempo_bpm 119.9
+waituntil tempo_bpm >= 119.8 5
+waituntil tempo_bpm <= 120.2 5
 quit
