@@ -41,7 +41,7 @@
 //   pointmove I [DX DY]      put the mouse on point I of the active script, plus a pixel offset
 //   lanehead I check|eye|name  put the mouse on that part of lane I's header
 //   moveby DX DY             move the mouse by DX DY from wherever it is, as a hand would
-//   posehandle case|ring|tip|floor [DX DY]  put the mouse on a 3D pose handle, plus a pixel offset
+//   posehandle case|ring|tip|floor|front|side [DX DY]  put the mouse on a 3D pose handle, plus a pixel offset
 //   tap [left|right|middle]  click wherever the mouse is
 //   click X Y [left|right|middle]
 //   dclick X Y               double click
@@ -67,7 +67,8 @@
 //   preview PATH FORMAT HEIGHT START END [parts]
 //                            export a preview video without the dialog; FORMAT mp4|webp|gif,
 //                            parts any of video,simulator,timeline,heatmap (all by default)
-//   insethandle top|side HANDLE [DX DY]  put the mouse on a pose handle in the top or side view
+//   insethandle top|side|front HANDLE [DX DY]  put the mouse on a pose handle in the top view or
+//                            the one beside it; HANDLE as for posehandle
 //   language NAME            load tools\uitest\lang\NAME as the translation, as Preferences would
 //   savetext                 write the text-to-translate template into the output directory
 //   idlewake                 let the app idle, press a key a moment later, and time how long

@@ -224,6 +224,10 @@ public:
 		Ring,
 		Tip,
 		Floor,
+		// The tip again, in its place seen from the front, for stroke and
+		// roll, and from the side, for stroke and pitch.
+		Front,
+		Side,
 		Count
 	};
 	// Where each handle was drawn last frame, for the UI tests to aim at.

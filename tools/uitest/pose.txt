@@ -1,6 +1,7 @@
 # Posing the 3D model with handles (experimental): the case for stroke, the
-# ring for twist, the tip for roll and pitch, the floor square for surge and
-# sway. Letting go of a drag writes a point at the playhead on each axis that
+# ring for twist, the tip for the two axes that suit where the camera is, the
+# floor square for surge and sway. From the front the tip is stroke and roll; the
+# camera is swung beneath for roll and pitch. Letting go of a drag writes a point at the playhead on each axis that
 # moved, as one undo. Handles for axes with no track do nothing, and the
 # handles are hidden while playing. Add > OSR2 with twist is at 30 694, then
 # 41 555, at 1600x900.
@@ -59,10 +60,18 @@ shot 03-tilt-dragging
 release left
 wait 10
 expect actions:uitest.roll 1
-note seen from the front, pitch moves the tip towards the viewer, so a sideways drag leaves it alone
+note seen from the front, the tip has no pitch to write
 expect actions:uitest.pitch 0
 
-note and up and down is pitch instead, up being away from the viewer
+note from beneath it is roll and pitch, up and down being pitch, up toward the
+note viewer. Alt and drag up swings the camera under, 0.3 degrees a pixel
+seek 5.5
+wait 10
+hold alt
+drag 1092 420 1092 300 10
+let alt
+wait 10
+waituntil camera_elevation >= 35 5
 posehandle tip
 wait 5
 press left
@@ -76,8 +85,8 @@ release left
 wait 10
 expect actions:uitest.pitch 1
 
-note pitch, end on from the front, keeps to up and down for the whole drag: dragged
-note straight up it goes all the way to 100, and straight down all the way to 0,
+note pitch keeps to up and down for the whole drag: dragged
+note straight up it goes all the way to 0, and straight down all the way to 100,
 note roll staying put, and nothing written once Escape lets go. It used to turn into a seen axis partway, at about 80, and stick
 posehandle tip
 wait 5
@@ -107,61 +116,67 @@ moveby 0 -12
 wait 2
 moveby 0 -12
 wait 2
-expect pose_value:pitch 100
-moveby 0 12
-wait 2
-moveby 0 12
-wait 2
-moveby 0 12
-wait 2
-moveby 0 12
-wait 2
-moveby 0 12
-wait 2
-moveby 0 12
-wait 2
-moveby 0 12
-wait 2
-moveby 0 12
-wait 2
-moveby 0 12
-wait 2
-moveby 0 12
-wait 2
-moveby 0 12
-wait 2
-moveby 0 12
-wait 2
-moveby 0 12
-wait 2
-moveby 0 12
-wait 2
-moveby 0 12
-wait 2
-moveby 0 12
-wait 2
-moveby 0 12
-wait 2
-moveby 0 12
-wait 2
-moveby 0 12
-wait 2
-moveby 0 12
-wait 2
-moveby 0 12
-wait 2
-moveby 0 12
-wait 2
-moveby 0 12
-wait 2
-moveby 0 12
-wait 2
 expect pose_value:pitch 0
+moveby 0 12
+wait 2
+moveby 0 12
+wait 2
+moveby 0 12
+wait 2
+moveby 0 12
+wait 2
+moveby 0 12
+wait 2
+moveby 0 12
+wait 2
+moveby 0 12
+wait 2
+moveby 0 12
+wait 2
+moveby 0 12
+wait 2
+moveby 0 12
+wait 2
+moveby 0 12
+wait 2
+moveby 0 12
+wait 2
+moveby 0 12
+wait 2
+moveby 0 12
+wait 2
+moveby 0 12
+wait 2
+moveby 0 12
+wait 2
+moveby 0 12
+wait 2
+moveby 0 12
+wait 2
+moveby 0 12
+wait 2
+moveby 0 12
+wait 2
+moveby 0 12
+wait 2
+moveby 0 12
+wait 2
+moveby 0 12
+wait 2
+moveby 0 12
+wait 2
+expect pose_value:pitch 100
 key escape
 wait 3
 release left
 wait 10
 
+note back level with the model
+hold alt
+drag 1092 300 1092 420 10
+let alt
+wait 10
+waituntil camera_elevation <= 1 5
 
 note the case's grip can be taken anywhere along it, not only at its middle
 posehandle case 0 9

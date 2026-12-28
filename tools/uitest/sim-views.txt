@@ -2,7 +2,8 @@
 # above and from the side or the front. With the pose handles on, each view
 # has the handles that read best in it and no others: from above the floor
 # square, the ring and the tip, whose knob is set a little aside from the
-# floor square's; from the side or front the case. Add > SR6 with twist is at
+# floor square's; from the side or front the case, and from the front a knob on
+# the tip as well, for stroke and roll at once. Add > SR6 with twist is at
 # 30 694, then 41 603, at 1600x900.
 #! covers src/UI/OFS_ScriptSimulator.cpp:drawInsetViews src/UI/OFS_ScriptSimulator.cpp:insetLayout
 size 1600 900
@@ -92,13 +93,144 @@ release left
 wait 10
 expect actions:uitest 1
 
+note the tip from the side, both ways at once: stroke and pitch, and not roll
+seek 7
+wait 10
+simaxis stroke 50
+simaxis roll 50
+simaxis pitch 50
+wait 30
+insethandle side side
+wait 5
+press left
+wait 3
+insethandle side side 10 0
+wait 3
+insethandle side side 0 -10
+wait 5
+shot 08-side-drag
+release left
+wait 10
+expect actions:uitest 2
+expect actions:uitest.roll 1
+expect actions:uitest.pitch 2
+
+note across alone is pitch alone
+seek 8
+wait 30
+insethandle side side
+wait 5
+press left
+wait 3
+insethandle side side 8 0
+wait 5
+release left
+wait 10
+expect actions:uitest 2
+expect actions:uitest.roll 1
+expect actions:uitest.pitch 3
+simaxis stroke -1
+simaxis roll -1
+simaxis pitch -1
+
 note top and front, then back to one view
 action toggle_simulator_views
 wait 40
 expect sim_views 2
 shot 06-top-front
+
+note the tip from the front, both ways at once: stroke and roll, and not pitch
+seek 10
+wait 10
+simaxis stroke 50
+simaxis roll 50
+simaxis pitch 50
+wait 30
+insethandle front front
+wait 5
+press left
+wait 3
+insethandle front front 10 0
+wait 3
+insethandle front front 0 -10
+wait 5
+shot 07-front-drag
+release left
+wait 10
+expect actions:uitest 3
+expect actions:uitest.roll 2
+expect actions:uitest.pitch 3
+
+note across alone is roll alone
+seek 15
+wait 30
+insethandle front front
+wait 5
+press left
+wait 3
+insethandle front front 8 0
+wait 5
+release left
+wait 10
+expect actions:uitest 3
+expect actions:uitest.roll 3
+
+note up alone is stroke alone
+seek 20
+wait 30
+insethandle front front
+wait 5
+press left
+wait 3
+insethandle front front 0 -10
+wait 5
+release left
+wait 10
+expect actions:uitest 4
+expect actions:uitest.roll 3
+
+note the case from the front is still the stroke alone
+seek 25
+wait 30
+insethandle front case
+wait 5
+press left
+wait 3
+insethandle front case 8 -12
+wait 5
+release left
+wait 10
+expect actions:uitest 5
+expect actions:uitest.roll 3
+simaxis stroke -1
+simaxis roll -1
+simaxis pitch -1
 action toggle_simulator_views
 wait 10
 expect sim_views 0
 expect inset_views 0
+
+note one view: its tip goes by the camera. From the front, stroke and roll (4);
+note turned to the side, stroke and pitch (5); from beneath, roll and pitch (2)
+posehandle front
+wait 5
+expect pose_hovered 4
+shot 09-one-front
+hold alt
+drag 1070 420 840 420 12
+let alt
+wait 10
+expect camera_yaw 90
+posehandle side
+wait 5
+expect pose_hovered 5
+shot 10-one-side
+hold alt
+drag 1070 420 1070 300 12
+let alt
+wait 10
+posehandle tip
+wait 5
+expect pose_hovered 2
+shot 11-one-above
 quit

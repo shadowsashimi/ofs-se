@@ -4456,15 +4456,36 @@ constexpr int32_t PoseHandleAxes[(int32_t)PoseHandle::Count][2] = {
     { 3, -1 },  // ring: twist
     { 4, 5 },   // tip: roll, pitch
     { 2, 1 },   // floor: sway, surge
+    { 0, 4 },   // front: stroke, roll
+    { 0, 5 },   // side: stroke, pitch
 };
 
-// Which handles each view has, so none is offered twice. From above: the floor
-// square for surge and sway, the ring for twist, and the tip, leaning, for
-// roll and pitch. From the side or front: the case, for stroke. With one view,
-// all of them.
-bool poseHandleInView(PoseHandle handle, int32_t view) noexcept
+// Which of the knobs on the tip a camera has: the one for the two axes that
+// move the tip across the screen from there, so a drag goes where it looks like
+// it will. From the front, stroke and roll; from either side, stroke and pitch;
+// from well above or beneath, or from three quarters, where both leans show,
+// roll and pitch. Beneath is a positive elevation.
+constexpr float PoseLevel = 30.f;
+PoseHandle poseTipFor(const SimulatorState& state) noexcept
 {
-    if (view == 1) return handle == PoseHandle::Floor || handle == PoseHandle::Ring || handle == PoseHandle::Tip;
+    constexpr float FaceOn = 20.f;
+    if (std::abs(state.CameraElevation) > PoseLevel) return PoseHandle::Tip;
+    const float yaw = std::abs(state.CameraYaw);
+    if (yaw <= FaceOn) return PoseHandle::Front;
+    if (yaw >= 90.f - FaceOn) return PoseHandle::Side;
+    return PoseHandle::Tip;
+}
+
+// Which handles each view has, state being the view's own, with its camera.
+// Every view has the knob on the tip that suits it. Besides that, from above:
+// the floor square for surge and sway, and the ring for twist; from the side or
+// front: the case, for stroke alone. With one view, all of them.
+bool poseHandleInView(PoseHandle handle, int32_t view, const SimulatorState& state) noexcept
+{
+    if (handle == PoseHandle::Tip || handle == PoseHandle::Front || handle == PoseHandle::Side) {
+        return handle == poseTipFor(state);
+    }
+    if (view == 1) return handle == PoseHandle::Floor || handle == PoseHandle::Ring;
     if (view == 2) return handle == PoseHandle::Case;
     return true;
 }
@@ -4492,6 +4513,8 @@ Vec3 poseAnchorView(PoseHandle handle, const SimulatorState& state, const float*
     case PoseHandle::Ring:
         return f.toWorld(Vec3{ 0.f, f.strokeOffset + PoseRingY, 0.f });
     case PoseHandle::Tip:
+    case PoseHandle::Front:
+    case PoseHandle::Side:
         return f.toWorld(Vec3{ 0.f, f.strokeOffset + PoseTipY, 0.f });
     case PoseHandle::Floor:
         return f.camera(Vec3{ f.worldOffset.x, poseFloorY(), f.worldOffset.z });
@@ -4610,6 +4633,42 @@ ImVec2 poseAnchor(PoseHandle handle, const SimulatorState& state, const float* v
     ImVec2 center, float scale) noexcept
 {
     return project(poseAnchorView(handle, state, value), center, scale);
+}
+
+// How far stroke and a lean each have to move for the front or side knob to
+// follow the mouse by delta. From there, stroke moves the knob along the body
+// and roll or pitch swings it square to that, so the two never come near each
+// other and the drag is shared out exactly, with none of poseSolve's damping. With only one
+// of the two tracks, that one follows as much of the drag as it can.
+void poseFollow(PoseHandle handle, const SimulatorState& state, const float* value, const bool* usable,
+    ImVec2 delta, ImVec2 center, float scale, float* outChange) noexcept
+{
+    outChange[0] = outChange[1] = 0.f;
+    const auto& axes = PoseHandleAxes[(int32_t)handle];
+    ImVec2 d[2] = { ImVec2(0.f, 0.f), ImVec2(0.f, 0.f) };
+    bool on[2] = { false, false };
+    for (int32_t k = 0; k < 2; k += 1) {
+        const int32_t axis = axes[k];
+        if (axis < 0 || !usable[axis]) continue;
+        float plus[AxisCount], minus[AxisCount];
+        for (int32_t i = 0; i < AxisCount; i += 1) plus[i] = minus[i] = value[i];
+        plus[axis] = Util::Min(100.f, value[axis] + 1.f);
+        minus[axis] = Util::Max(0.f, value[axis] - 1.f);
+        d[k] = (poseAnchor(handle, state, plus, center, scale) - poseAnchor(handle, state, minus, center, scale))
+            * (1.f / (plus[axis] - minus[axis]));
+        on[k] = ImLengthSqr(d[k]) > 1e-8f;
+    }
+    if (on[0] && on[1]) {
+        const float det = (d[0].x * d[1].y) - (d[1].x * d[0].y);
+        if (std::abs(det) > 1e-6f) {
+            outChange[0] = ((delta.x * d[1].y) - (d[1].x * delta.y)) / det;
+            outChange[1] = ((d[0].x * delta.y) - (delta.x * d[0].y)) / det;
+            return;
+        }
+    }
+    for (int32_t k = 0; k < 2; k += 1) {
+        if (on[k]) outChange[k] = ImDot(d[k], delta) / ImLengthSqr(d[k]);
+    }
 }
 
 // A point on the twist ring at an angle around the body, measured in the
@@ -4813,12 +4872,16 @@ const char* PoseHandleTips[(int32_t)PoseHandle::Count] = {
     "Twist: drag around the ring.",
     "Roll and pitch: push the tip the way the case should lean.",
     "Surge and sway: slide the square across the floor.",
+    "Stroke and roll: drag up and down to stroke, across to roll, or both at once.",
+    "Stroke and pitch: drag up and down to stroke, across to pitch, or both at once.",
 };
 const char* PoseHandleMissing[(int32_t)PoseHandle::Count] = {
     "Stroke needs the main track.",
     "No twist track. Add one from Add in the Tracks panel.",
     "No roll or pitch track. Add them from Add in the Tracks panel.",
     "No surge or sway track. Add them from Add in the Tracks panel.",
+    "Stroke needs the main track, and roll a roll track. Add one from Add in the Tracks panel.",
+    "Stroke needs the main track, and pitch a pitch track. Add one from Add in the Tracks panel.",
 };
 
 const char* PoseAxisLabels[AxisCount] = { "Stroke", "Surge", "Sway", "Twist", "Roll", "Pitch" };
@@ -5066,7 +5129,8 @@ void ScriptSimulator::updatePoseHandles(const SimulatorState& state, const Multi
             }
             poseLastRingAngle = angle;
         }
-        else if (PoseDragging == PoseHandle::Tip || PoseDragging == PoseHandle::Floor) {
+        else if (PoseDragging == PoseHandle::Tip || PoseDragging == PoseHandle::Floor
+            || PoseDragging == PoseHandle::Front || PoseDragging == PoseHandle::Side) {
             // In steps of a few pixels, measured afresh at each: how the axes
             // move the handle changes as it leans, and a fast flick taken in
             // one step drifted onto the other axis.
@@ -5076,7 +5140,9 @@ void ScriptSimulator::updatePoseHandles(const SimulatorState& state, const Multi
             for (int32_t i = 0; i < AxisCount; i += 1) stepValue[i] = value[i];
             for (int32_t step = 0; step < steps; step += 1) {
                 float change[2];
-                poseLean(PoseDragging, state, stepValue, hasTrack, total * (1.f / (float)steps), center, scale, change);
+                const auto follow = PoseDragging == PoseHandle::Front || PoseDragging == PoseHandle::Side
+                    ? poseFollow : poseLean;
+                follow(PoseDragging, state, stepValue, hasTrack, total * (1.f / (float)steps), center, scale, change);
                 for (int32_t k = 0; k < 2; k += 1) {
                     const int32_t axis = handleAxes[k];
                     if (axis < 0) continue;
@@ -5117,12 +5183,10 @@ void ScriptSimulator::updatePoseHandles(const SimulatorState& state, const Multi
     // From above, the tip's knob is set aside from the floor square's, so it
     // is tried first as everywhere; the case, whose stroke runs straight at
     // the camera from above, is not in that view at all.
-    static constexpr PoseHandle MainOrder[] = { PoseHandle::Tip, PoseHandle::Floor, PoseHandle::Ring, PoseHandle::Case };
-    static constexpr PoseHandle TopOrder[] = { PoseHandle::Tip, PoseHandle::Floor, PoseHandle::Ring, PoseHandle::None };
-    const PoseHandle* order = poseViewTesting == 1 ? TopOrder : MainOrder;
-    for (int32_t o = 0; o < 4; o += 1) {
-        const PoseHandle handle = order[o];
-        if (handle == PoseHandle::None || !poseHandleInView(handle, poseViewTesting)) continue;
+    static constexpr PoseHandle Order[] = { PoseHandle::Tip, PoseHandle::Front, PoseHandle::Side,
+        PoseHandle::Floor, PoseHandle::Ring, PoseHandle::Case };
+    for (const PoseHandle handle : Order) {
+        if (!poseHandleInView(handle, poseViewTesting, state)) continue;
         float dist = 0.f;
         if (handle == PoseHandle::Ring) {
             poseRingAngleAt(state, value, mouse, center, scale, &dist);
@@ -5738,7 +5802,7 @@ void ScriptSimulator::drawPoseHandles(ImDrawList* drawList, const SimulatorState
             + poseKnobOffset((PoseHandle)h, poseViewDrawing);
     }
     // Only the handles this view has.
-    auto shownHere = [&](PoseHandle handle) noexcept { return poseHandleInView(handle, poseViewDrawing); };
+    auto shownHere = [&](PoseHandle handle) noexcept { return poseHandleInView(handle, poseViewDrawing, state); };
 
     // A guide on the floor while the tip or the twist ring is under the
     // mouse or dragged. On screen alone a tilt toward the viewer and one
@@ -5901,6 +5965,11 @@ void ScriptSimulator::drawPoseHandles(ImDrawList* drawList, const SimulatorState
         poseKnob(drawList, knob, 11.f, look(PoseHandle::Tip));
     }
 
+    // From the front or side, the same knob on the tip, for stroke and a lean.
+    for (const PoseHandle handle : { PoseHandle::Front, PoseHandle::Side }) {
+        if (shownHere(handle)) poseKnob(drawList, PoseHandleScreen[(int32_t)handle], 11.f, look(handle));
+    }
+
     // Which way each axis goes, on the handle under the mouse or being
     // dragged: chevrons where the axis moves the handle on screen, and for
     // an axis seen end on, which is dragged up and down instead with up
@@ -5920,7 +5989,11 @@ void ScriptSimulator::drawPoseHandles(ImDrawList* drawList, const SimulatorState
         }
         else if (shown == PoseHandle::Tip || shown == PoseHandle::Floor) {
             poseChevrons(drawList, at, ImVec2(1.f, 0.f), reach, OFS_Sashimi::Grey95, nullptr);
-            poseChevrons(drawList, at, ImVec2(0.f, -1.f), reach, OFS_Sashimi::Role().AccentPale, "away");
+            // Away from the viewer is up the screen, except from well beneath,
+            // where poseLean has the floor's far side lower down it.
+            const ImVec2 awayDir(0.f, state.CameraElevation > PoseLevel ? 1.f : -1.f);
+            poseChevrons(drawList, at, awayDir, reach, OFS_Sashimi::Role().AccentPale,
+                shown == PoseHandle::Tip ? TRS("tilt away") : TRS("slide away"));
         }
         else {
             poseDirections(shown, state, value, hasTrack, center, scale, dirs, endOn);
@@ -6161,7 +6234,8 @@ void ScriptSimulator::ShowSimulator(bool* open, std::shared_ptr<Funscript>& acti
 
         ImGui::Checkbox(TRS("Pose with handles (experimental)"), &state.PoseHandles);
         OFS::Tooltip("Handles on the model to pose it while paused: drag the case for stroke, the ring for "
-                     "twist, the tip for roll and pitch, and the square on the floor for surge and sway. "
+                     "twist, the tip for the two of stroke, roll and pitch that show best from where you look, "
+                     "and the square on the floor for surge and sway. "
                      "Letting go adds a point at the playhead to each axis you moved. Ctrl drags slowly, "
                      "Ctrl+Shift snaps to steps of 5. Experimental, so it may change.");
         ImGui::Checkbox(TRS("Puppet recording"), &PuppetArmed);
@@ -6176,8 +6250,8 @@ void ScriptSimulator::ShowSimulator(bool* open, std::shared_ptr<Funscript>& acti
             static constexpr const char* tips[3] = {
                 "The model from the camera, as set above.",
                 "Two views in its place: from straight above, where surge, sway and twist read and are "
-                "posed, and from the side, where pitch reads and the stroke is posed.",
-                "From straight above, and from the front, where roll reads and the stroke is posed.",
+                "posed, and from the side, where stroke and pitch are posed, together or apart.",
+                "From straight above, and from the front, where stroke and roll are posed, together or apart.",
             };
             ImGui::TextDisabled("%s", TRS("Views"));
             const int32_t picked = OFS::SegmentedControl("##SimViews", labels, tips, 3, state.MultiView);

@@ -738,7 +738,7 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,Frame limit (fps),帧率限制 (fps)
 #TEXT,Frame rate (fps),帧率 (fps)
 #TEXT,From (units/s),起始 (units/s)
-#TEXT,"From straight above, and from the front, where roll reads and the stroke is posed.",正上方视角和正面视角，正面可看清横滚并摆放行程。
+#TEXT,"From straight above, and from the front, where stroke and roll are posed, together or apart.",正上方视角和正面视角，正面可同时或分别摆放行程和横滚。
 #TEXT,From the first to the last selected point.,从第一个到最后一个选中的点。
 #TEXT,"From the front, straight on. Roll and sway read best.",正面直视。最易看清横滚和左右。
 #TEXT,From the side. Pitch and surge read best.,侧面。最易看清俯仰和前后。
@@ -755,7 +755,7 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,Half time /2,半速 /2
 #TEXT,Halves the tempo.,节奏减半。
 #TEXT,"Halves this chapter's tempo, for one read off a pulse twice as fast as the beat. Kept when the chapter is measured again.",将本章节的节奏减半，适用于按两倍速脉冲读出的节奏。重新测量章节时保留。
-#TEXT,"Handles on the model to pose it while paused: drag the case for stroke, the ring for twist, the tip for roll and pitch, and the square on the floor for surge and sway. Letting go adds a point at the playhead to each axis you moved. Ctrl drags slowly, Ctrl+Shift snaps to steps of 5. Experimental, so it may change.",暂停时可用模型上的手柄摆放姿态：拖动外壳控制行程，圆环控制扭转，顶端控制横滚和俯仰，地面上的方块控制前后和左右。松开时会在播放头处为每个移动过的轴添加一个点。按住 Ctrl 慢速拖动，Ctrl+Shift 以 5 为步进吸附。实验性功能，可能会变动。
+#TEXT,"Handles on the model to pose it while paused: drag the case for stroke, the ring for twist, the tip for the two of stroke, roll and pitch that show best from where you look, and the square on the floor for surge and sway. Letting go adds a point at the playhead to each axis you moved. Ctrl drags slowly, Ctrl+Shift snaps to steps of 5. Experimental, so it may change.",暂停时可用模型上的手柄摆放姿态：拖动外壳控制行程，圆环控制扭转，顶端控制行程、横滚和俯仰中最适合当前视角的两项，地面上的方块控制前后和左右。松开时会在播放头处为每个移动过的轴添加一个点。按住 Ctrl 慢速拖动，Ctrl+Shift 以 5 为步进吸附。实验性功能，可能会变动。
 #TEXT,Heatmap,热图
 #TEXT,Heatmap size,热图大小
 #TEXT,Height (% of the video),高度（视频的 %）
@@ -1103,7 +1103,7 @@ to it or exported are lost. This can't be undone.","文件仍保留在磁盘上�
 #TEXT,Turns the viewpoint around the model. Hold Alt and drag over the model to turn it by hand.,绕模型旋转视角。按住 Alt 在模型上拖动可手动旋转。
 #TEXT,Twist,扭转
 #TEXT,Twist direction,扭转方向
-#TEXT,"Two views in its place: from straight above, where surge, sway and twist read and are posed, and from the side, where pitch reads and the stroke is posed.",以两个视图代替：正上方视图，可看清并摆放前后、左右和扭转；侧面视图，可看清俯仰并摆放行程。
+#TEXT,"Two views in its place: from straight above, where surge, sway and twist read and are posed, and from the side, where stroke and pitch are posed, together or apart.",以两个视图代替：正上方视图，可看清并摆放前后、左右和扭转；侧面视图，可同时或分别摆放行程和俯仰。
 #TEXT,Type this chapter's tempo. Measure all chapters then leaves it alone.,输入此章节的节奏。之后“测量所有章节”不会改动它。
 #TEXT,Typical,典型
 #TEXT,UDP,UDP
@@ -1132,7 +1132,7 @@ the Mode panel shows the mode and grid choices.","视图 > 工具栏 可恢复�
 #TEXT,"Where the model is at stroke 100, as a share of its full travel. Like the L0 upper limit of a machine.",行程为 100 时模型所在位置，占其完整行程的比例。类似设备的 L0 上限。
 #TEXT,Where twist rests. 50 turns as far each way.,扭转的静止位置。50 时两个方向转动相同幅度。
 #TEXT,"While the video plays, hold a handle on the model and move it: every axis it moves is recorded until you let go, replacing the points already there. The Record button under the model does the same.",视频播放时按住模型上的手柄并移动：在松开之前它移动的每个轴都会被录制，替换已有的点。模型下方的“录制”按钮作用相同。
-#TEXT,"While the video plays, hold a handle on the model and move it: the case for stroke, the ring for twist, the tip for roll and pitch, the floor square for surge and sway. Letting go writes what you did over the points already there.",视频播放时按住模型上的手柄并移动：外壳控制行程，圆环控制扭转，顶端控制横滚和俯仰，地面方块控制前后和左右。松开后会用你的操作覆盖已有的点。
+#TEXT,"While the video plays, hold a handle on the model and move it: the case for stroke, the ring for twist, the tip for the two of stroke, roll and pitch that show best from where you look, the floor square for surge and sway. Letting go writes what you did over the points already there.",视频播放时按住模型上的手柄并移动：外壳控制行程，圆环控制扭转，顶端控制行程、横滚和俯仰中最适合当前视角的两项，地面方块控制前后和左右。松开后会用你的操作覆盖已有的点。
 #TEXT,Width (px),宽度 (px)
 #TEXT,Wifi,Wifi
 #TEXT,With,带
@@ -1172,3 +1172,5 @@ the Mode panel shows the mode and grid choices.","视图 > 工具栏 可恢复�
 #TEXT,"If you don't save, they will be lost.",如果不保存，更改将会丢失。
 #TEXT,Don't save,不保存
 #TEXT,Save changes?,保存更改？
+#TEXT,tilt away,向远处倾斜
+#TEXT,slide away,向远处滑动

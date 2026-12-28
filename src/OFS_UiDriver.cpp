@@ -510,8 +510,8 @@ bool OFS_UiDriver::parse(const std::string& script, const std::string& media) no
             Op op;
             op.type = OpType::InsetHandle;
             std::string view;
-            if (!(args >> view >> op.text)) { fail("insethandle needs top or side and a handle"); continue; }
-            op.n = view == "side" ? 1 : 0;
+            if (!(args >> view >> op.text)) { fail("insethandle needs top, side or front and a handle"); continue; }
+            op.n = view == "side" || view == "front" ? 1 : 0;
             if (!(args >> op.x >> op.y)) { op.x = 0.f; op.y = 0.f; }
             push(op);
             frames(2);
@@ -673,9 +673,9 @@ void OFS_UiDriver::execute(const Op& op) noexcept
             break;
         }
         case OpType::InsetHandle: {
-            const char* names[] = { "case", "ring", "tip", "floor" };
+            const char* names[] = { "case", "ring", "tip", "floor", "front", "side" };
             int32_t idx = -1;
-            for (int32_t i = 0; i < 4; i += 1) {
+            for (int32_t i = 0; i < 6; i += 1) {
                 if (op.text == names[i]) idx = i;
             }
             if (idx < 0 || !app->simulator.PoseHandlesShown || !app->simulator.InsetViewsShown) {
@@ -784,9 +784,9 @@ void OFS_UiDriver::execute(const Op& op) noexcept
         case OpType::PoseHandle: {
             // Aimed at where the handle was drawn last frame, so a drag can
             // follow a handle as it moves by aiming at it again.
-            const char* names[] = { "case", "ring", "tip", "floor" };
+            const char* names[] = { "case", "ring", "tip", "floor", "front", "side" };
             int32_t idx = -1;
-            for (int32_t i = 0; i < 4; i += 1) {
+            for (int32_t i = 0; i < 6; i += 1) {
                 if (op.text == names[i]) idx = i;
             }
             if (idx < 0 || !app->simulator.PoseHandlesShown) {
@@ -1192,8 +1192,8 @@ std::vector<std::pair<std::string, std::string>> OFS_UiDriver::collectState() no
         }
     }
     {
-        const char* names[] = { "case", "ring", "tip", "floor" };
-        for (int32_t i = 0; i < 4; i += 1) {
+        const char* names[] = { "case", "ring", "tip", "floor", "front", "side" };
+        for (int32_t i = 0; i < 6; i += 1) {
             const ImVec2 at = app->simulator.PoseHandleScreen[i];
             add((std::string("pose_at:") + names[i]).c_str(), number(at.x, "%.0f") + "," + number(at.y, "%.0f"));
         }

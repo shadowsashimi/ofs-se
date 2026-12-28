@@ -110,7 +110,9 @@ MIT licensed. Its licence is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 - One simulator setup for every project, kept with your settings, instead of
   a separate one saved in each project.
 - **Top and side views** - *Views* swaps the single view for two, from above
-  and from the side or front, each with the handles that read best in it.
+  and from the side or front, each with the handles that read best in it. The
+  knob on the tip sets two axes at once: roll and pitch from above, stroke and
+  roll from the front, stroke and pitch from the side.
 - Roll, pitch, surge and sway move about as far as a real machine does, and
   the rod is firm, with the sleeve shading darker where it's pressed. Both
   can be set in the simulator settings.

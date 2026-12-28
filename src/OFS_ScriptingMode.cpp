@@ -551,7 +551,8 @@ void RecordingMode::DrawModeSettings() noexcept
         }
         ImGui::Checkbox(TRS("Armed"), &app->simulator.PuppetArmed);
         OFS::Tooltip("While the video plays, hold a handle on the model and move it: the case for "
-                     "stroke, the ring for twist, the tip for roll and pitch, the floor square for "
+                     "stroke, the ring for twist, the tip for the two of stroke, roll and pitch that show best "
+                     "from where you look, the floor square for "
                      "surge and sway. Letting go writes what you did over the points already there.");
         OFS::StepperInt("Reaction offset (ms)", "##PuppetOffsetMode", &simState.PuppetOffsetMs, 10, 0, 1000);
         OFS::Tooltip("Writes recorded takes this much earlier than your hand moved, to make up for "

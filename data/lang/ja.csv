@@ -738,7 +738,7 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,Frame limit (fps),フレーム制限 (fps)
 #TEXT,Frame rate (fps),フレームレート (fps)
 #TEXT,From (units/s),開始 (units/s)
-#TEXT,"From straight above, and from the front, where roll reads and the stroke is posed.",真上から (ロールを確認・ストロークを調整) と正面から。
+#TEXT,"From straight above, and from the front, where stroke and roll are posed, together or apart.",真上からと、正面から (ストロークとロールを同時にも別々にも調整)。
 #TEXT,From the first to the last selected point.,最初の選択ポイントから最後の選択ポイントまで。
 #TEXT,"From the front, straight on. Roll and sway read best.",正面から。ロールとスウェイが見やすくなります。
 #TEXT,From the side. Pitch and surge read best.,横から。ピッチとサージが見やすくなります。
@@ -755,7 +755,7 @@ Click to measure again. Detection trims a non-musical intro and outro first, so 
 #TEXT,Half time /2,半分の速さ /2
 #TEXT,Halves the tempo.,テンポを半分にします。
 #TEXT,"Halves this chapter's tempo, for one read off a pulse twice as fast as the beat. Kept when the chapter is measured again.",このチャプターのテンポを半分にします。ビートの2倍の速さのパルスから読み取られた場合用です。チャプターを再測定しても保持されます。
-#TEXT,"Handles on the model to pose it while paused: drag the case for stroke, the ring for twist, the tip for roll and pitch, and the square on the floor for surge and sway. Letting go adds a point at the playhead to each axis you moved. Ctrl drags slowly, Ctrl+Shift snaps to steps of 5. Experimental, so it may change.",一時停止中にモデルを動かすためのハンドルです。ケースでストローク、リングでツイスト、先端でロールとピッチ、床の四角でサージとスウェイを操作します。離すと、動かした各軸の再生ヘッド位置にポイントが追加されます。Ctrl でゆっくりドラッグ、Ctrl+Shift で 5 刻みにスナップします。試験的な機能のため、変更される場合があります。
+#TEXT,"Handles on the model to pose it while paused: drag the case for stroke, the ring for twist, the tip for the two of stroke, roll and pitch that show best from where you look, and the square on the floor for surge and sway. Letting go adds a point at the playhead to each axis you moved. Ctrl drags slowly, Ctrl+Shift snaps to steps of 5. Experimental, so it may change.",一時停止中にモデルを動かすためのハンドルです。ケースでストローク、リングでツイスト、先端でストローク・ロール・ピッチのうち見る向きに合う 2 軸、床の四角でサージとスウェイを操作します。離すと、動かした各軸の再生ヘッド位置にポイントが追加されます。Ctrl でゆっくりドラッグ、Ctrl+Shift で 5 刻みにスナップします。試験的な機能のため、変更される場合があります。
 #TEXT,Heatmap,ヒートマップ
 #TEXT,Heatmap size,ヒートマップのサイズ
 #TEXT,Height (% of the video),高さ (動画に対する %)
@@ -1103,7 +1103,7 @@ to it or exported are lost. This can't be undone.","ファイルはディスク�
 #TEXT,Turns the viewpoint around the model. Hold Alt and drag over the model to turn it by hand.,モデルの周りで視点を回転させます。Alt を押しながらモデル上をドラッグすると手動で回転できます。
 #TEXT,Twist,ツイスト
 #TEXT,Twist direction,ツイストの方向
-#TEXT,"Two views in its place: from straight above, where surge, sway and twist read and are posed, and from the side, where pitch reads and the stroke is posed.",2 つの視点で表示: 真上から (サージ、スウェイ、ツイストを確認・操作) と横から (ピッチを確認・ストロークを操作)。
+#TEXT,"Two views in its place: from straight above, where surge, sway and twist read and are posed, and from the side, where stroke and pitch are posed, together or apart.",2 つの視点で表示: 真上から (サージ、スウェイ、ツイストを確認・操作) と横から (ストロークとピッチを同時にも別々にも操作)。
 #TEXT,Type this chapter's tempo. Measure all chapters then leaves it alone.,このチャプターのテンポを入力します。「すべてのチャプターを測定」でも変更されなくなります。
 #TEXT,Typical,標準
 #TEXT,UDP,UDP
@@ -1132,7 +1132,7 @@ the Mode panel shows the mode and grid choices.","「表示 > ツールバー」
 #TEXT,"Where the model is at stroke 100, as a share of its full travel. Like the L0 upper limit of a machine.",ストローク 100 でのモデルの位置 (全移動範囲に対する割合)。機器の L0 上限に相当します。
 #TEXT,Where twist rests. 50 turns as far each way.,ツイストの休止位置です。50 で両方向に同じだけ回ります。
 #TEXT,"While the video plays, hold a handle on the model and move it: every axis it moves is recorded until you let go, replacing the points already there. The Record button under the model does the same.",動画の再生中にモデルのハンドルを押さえて動かすと、離すまで動かした全軸が記録され、既存のポイントを置き換えます。モデル下の記録ボタンも同じ動作です。
-#TEXT,"While the video plays, hold a handle on the model and move it: the case for stroke, the ring for twist, the tip for roll and pitch, the floor square for surge and sway. Letting go writes what you did over the points already there.",動画の再生中にモデルのハンドルを押さえて動かします: ケースでストローク、リングでツイスト、先端でロールとピッチ、床の四角でサージとスウェイ。離すと、操作した内容が既存のポイントに上書きされます。
+#TEXT,"While the video plays, hold a handle on the model and move it: the case for stroke, the ring for twist, the tip for the two of stroke, roll and pitch that show best from where you look, the floor square for surge and sway. Letting go writes what you did over the points already there.",動画の再生中にモデルのハンドルを押さえて動かします: ケースでストローク、リングでツイスト、先端でストローク・ロール・ピッチのうち見る向きに合う 2 軸、床の四角でサージとスウェイ。離すと、操作した内容が既存のポイントに上書きされます。
 #TEXT,Width (px),幅 (px)
 #TEXT,Wifi,Wifi
 #TEXT,With,対象
@@ -1172,3 +1172,5 @@ the Mode panel shows the mode and grid choices.","「表示 > ツールバー」
 #TEXT,"If you don't save, they will be lost.",保存しない場合、変更は失われます。
 #TEXT,Don't save,保存しない
 #TEXT,Save changes?,変更を保存しますか?
+#TEXT,tilt away,奥へ傾ける
+#TEXT,slide away,奥へ移動
